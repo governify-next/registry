@@ -11,7 +11,7 @@ import * as computerIntegration from '../src/integrations/computer.integration.j
 import { sendError } from '../src/utils/standardResponse.js';
 
 const guaranteeName = 'NUMBER_INPROGRESS_ISSUES_PER_MEMBER2';
-const metricName = 'COUNT_INPROGRESSISSUES_MEMBER';
+const metricName = 'MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN_ASSIGNED_TO_MEMBER';
 
 const requestBody = {
     contract: {

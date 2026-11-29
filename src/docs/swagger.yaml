@@ -98,13 +98,13 @@ paths:
                                           title: Correlation In Progress Issues with New Branch
                                           description: 'TPa - When an issue is moved to In Progress, a branch associated with this issue must be created. (by Team, Hourly)'
                                           example: 'If 4 out of 5 In Progress issues have an associated branch, the value is (4/5)*100 = 80%'
-                                      numericExpression: '(COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)'
+                                      numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
                                       comparator: null
                                       threshold: null
                                       window: null
                                       __v: 0
                                       metrics:
-                                          - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                          - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                                             metricConfig:
                                                 event:
                                                     eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
@@ -117,7 +117,7 @@ paths:
                                                 aggregation:
                                                     aggregatorType: count
                                                     aggregatorConfig: {}
-                                          - metricName: COUNT_INPROGRESS_ISSUES
+                                          - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                             metricConfig:
                                                 event:
                                                     eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
@@ -169,13 +169,13 @@ paths:
                                         title: Correlation In Progress Issues with New Branch
                                         description: 'TPa - When an issue is moved to In Progress, a branch associated with this issue must be created. (by Team, Hourly)'
                                         example: 'If 4 out of 5 In Progress issues have an associated branch, the value is (4/5)*100 = 80%'
-                                    numericExpression: '(COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)'
+                                    numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
                                     comparator: null
                                     threshold: null
                                     window: null
                                     __v: 0
                                     metrics:
-                                        - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                        - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                                           metricConfig:
                                               event:
                                                   eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
@@ -188,7 +188,7 @@ paths:
                                               aggregation:
                                                   aggregatorType: count
                                                   aggregatorConfig: {}
-                                        - metricName: COUNT_INPROGRESS_ISSUES
+                                        - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                           metricConfig:
                                               event:
                                                   eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
@@ -271,13 +271,13 @@ paths:
                                         title: Updated Title
                                         description: Updated description.
                                         example: Updated example.
-                                    numericExpression: '(COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)'
+                                    numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
                                     comparator: null
                                     threshold: null
                                     window: null
                                     __v: 0
                                     metrics:
-                                        - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                        - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                                           metricConfig:
                                               event:
                                                   eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
@@ -290,7 +290,7 @@ paths:
                                               aggregation:
                                                   aggregatorType: count
                                                   aggregatorConfig: {}
-                                        - metricName: COUNT_INPROGRESS_ISSUES
+                                        - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                           metricConfig:
                                               event:
                                                   eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
@@ -1520,7 +1520,7 @@ paths:
                                                         title: Correlation In Progress Issues with New Branch
                                                         description: When an issue moves to In Progress, an associated branch must be created.
                                                         example: If 4 of 5 issues have a branch, the result is 80%.
-                                                    numericExpression: '(COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)'
+                                                    numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
                                                     comparator: '>='
                                                     threshold: 75
                                                     window:
@@ -1529,7 +1529,7 @@ paths:
                                                               value: 1
                                                         anchorDate: '2024-01-01T00:00:00.000Z'
                                                     metrics:
-                                                        - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                                        - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                                                           metricConfig:
                                                               event:
                                                                   eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
@@ -1542,7 +1542,7 @@ paths:
                                                               aggregation:
                                                                   aggregatorType: count
                                                                   aggregatorConfig: {}
-                                                        - metricName: COUNT_INPROGRESS_ISSUES
+                                                        - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                                           metricConfig:
                                                               event:
                                                                   eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
@@ -1554,7 +1554,7 @@ paths:
                                                                   aggregatorType: count
                                                                   aggregatorConfig: {}
                                                 metrics:
-                                                    - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                                    - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                                                       fetcherConfigs:
                                                           - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                             fetcherConfig:
@@ -1568,7 +1568,7 @@ paths:
                                                       processConfig:
                                                           columns:
                                                               - In Progress
-                                                    - metricName: COUNT_INPROGRESS_ISSUES
+                                                    - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                                       fetcherConfigs:
                                                           - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                             fetcherConfig:
@@ -1700,7 +1700,7 @@ paths:
                                                       title: Correlation In Progress Issues with New Branch
                                                       description: When an issue moves to In Progress, an associated branch must be created.
                                                       example: If 4 of 5 issues have a branch, the result is 80%.
-                                                  numericExpression: '(COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)'
+                                                  numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
                                                   comparator: '>='
                                                   threshold: 75
                                                   window:
@@ -1709,7 +1709,7 @@ paths:
                                                             value: 1
                                                       anchorDate: '2024-01-01T00:00:00.000Z'
                                                   metrics:
-                                                      - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                                      - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                                                         metricConfig:
                                                             event:
                                                                 eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
@@ -1722,7 +1722,7 @@ paths:
                                                             aggregation:
                                                                 aggregatorType: count
                                                                 aggregatorConfig: {}
-                                                      - metricName: COUNT_INPROGRESS_ISSUES
+                                                      - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                                         metricConfig:
                                                             event:
                                                                 eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
@@ -1734,7 +1734,7 @@ paths:
                                                                 aggregatorType: count
                                                                 aggregatorConfig: {}
                                               metrics:
-                                                  - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                                                     fetcherConfigs:
                                                         - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                           fetcherConfig:
@@ -1748,7 +1748,7 @@ paths:
                                                     processConfig:
                                                         columns:
                                                             - In Progress
-                                                  - metricName: COUNT_INPROGRESS_ISSUES
+                                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                                     fetcherConfigs:
                                                         - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                           fetcherConfig:
@@ -2006,7 +2006,7 @@ paths:
                                     date: '2026-05-21T00:00:00.000Z'
                                     consolidated: true
                                     status: COMPLETED
-                                    numericExpression: COUNT_DONEISSUES_MEMBER
+                                    numericExpression: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                     comparator: '>='
                                     threshold: 1
                                     replacedNumericExpression: '2'
@@ -2018,7 +2018,7 @@ paths:
                                               value: 1
                                         anchorDate: '2026-05-14T00:00:00.000Z'
                                     metrics:
-                                        - metricName: COUNT_DONEISSUES_MEMBER
+                                        - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                           status: COMPUTED
                                           value: 2
                                           evidences: []
@@ -2223,7 +2223,7 @@ paths:
                                       numericExpressionValue: null
                                       complianceStatus: INDETERMINATE
                                       metrics:
-                                          - metricName: COUNT_DONEISSUES_MEMBER
+                                          - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                             status: UNAVAILABLE
                                             value: null
                                             evidences: []
@@ -2412,7 +2412,7 @@ paths:
                                       date: '2026-05-21T00:00:00.000Z'
                                       consolidated: true
                                       status: COMPLETED
-                                      numericExpression: COUNT_DONEISSUES_MEMBER
+                                      numericExpression: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                       comparator: '>='
                                       threshold: 1
                                       replacedNumericExpression: '2'
@@ -2424,7 +2424,7 @@ paths:
                                               - unit: week
                                                 value: 1
                                       metrics:
-                                          - metricName: COUNT_DONEISSUES_MEMBER
+                                          - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                             status: COMPUTED
                                             value: 2
                                             evidences: []
@@ -2479,7 +2479,7 @@ paths:
                                       date: '2026-05-21T00:00:00.000Z'
                                       consolidated: true
                                       status: FAILED
-                                      numericExpression: COUNT_DONEISSUES_MEMBER
+                                      numericExpression: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                       comparator: '>='
                                       threshold: 1
                                       replacedNumericExpression: null
@@ -2491,7 +2491,7 @@ paths:
                                               - unit: week
                                                 value: 1
                                       metrics:
-                                          - metricName: COUNT_DONEISSUES_MEMBER
+                                          - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                             status: FAILED
                                             value: null
                                             evidences: []
@@ -3635,7 +3635,7 @@ components:
                               visualizationConfig:
                                   label: Signature 1
                               metrics:
-                                  - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                                     fetcherConfigs:
                                         - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
@@ -3649,7 +3649,7 @@ components:
                                     processConfig:
                                         columns:
                                             - In Progress
-                                  - metricName: COUNT_INPROGRESS_ISSUES
+                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                     fetcherConfigs:
                                         - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
@@ -3662,7 +3662,7 @@ components:
                               visualizationConfig:
                                   label: Signature 2
                               metrics:
-                                  - metricName: COUNT_BRANCHES_ASSOCIATED_TO_INPROGRESS_ISSUES
+                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_DIFFERENT_BRANCHES_IN_PROGRESS_COLUMN
                                     fetcherConfigs:
                                         - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
@@ -3676,7 +3676,7 @@ components:
                                     processConfig:
                                         columns:
                                             - In Progress
-                                  - metricName: COUNT_INPROGRESS_ISSUES
+                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                     fetcherConfigs:
                                         - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
@@ -3689,7 +3689,7 @@ components:
                               visualizationConfig:
                                   label: Signature 3
                               metrics:
-                                  - metricName: COUNT_INREVIEW_ISSUES_WITH_ASSOCIATED_OPEN_PR
+                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_OPEN_STATUS_IN_REVIEW_COLUMN
                                     fetcherConfigs:
                                         - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
@@ -3704,7 +3704,7 @@ components:
                                         columns:
                                             - In Review
                                         status: OPEN
-                                  - metricName: COUNT_INREVIEW_ISSUES
+                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_REVIEW_COLUMN
                                     fetcherConfigs:
                                         - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
@@ -3717,7 +3717,7 @@ components:
                               visualizationConfig:
                                   label: Signature 4
                               metrics:
-                                  - metricName: COUNT_DONE_ISSUES_WITH_ASSOCIATED_CLOSED_PR
+                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_MERGED_STATUS_CLOSED_DONE_COLUMN
                                     fetcherConfigs:
                                         - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
@@ -3733,7 +3733,7 @@ components:
                                             - Closed
                                             - Done
                                         status: MERGED
-                                  - metricName: COUNT_DONE_ISSUES
+                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_CLOSED_DONE_COLUMN
                                     fetcherConfigs:
                                         - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
@@ -3747,7 +3747,7 @@ components:
                               visualizationConfig:
                                   label: Signature 5
                               metrics:
-                                  - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_TEAM
+                                  - metricName: MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_APPROVED_STATE
                                     fetcherConfigs:
                                         - fetcherId: FT_HIST_GQL_GITHUB_PULL_REQUESTS
                                           fetcherConfig:
@@ -3756,7 +3756,7 @@ components:
                                               token: YOUR_GITHUB_TOKEN
                                     processConfig:
                                         reviewState: APPROVED
-                                  - metricName: COUNT_PR_MERGED_TEAM
+                                  - metricName: MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS
                                     fetcherConfigs:
                                         - fetcherId: FT_HIST_GQL_GITHUB_PULL_REQUESTS
                                           fetcherConfig:
@@ -3768,7 +3768,7 @@ components:
                               visualizationConfig:
                                   label: Signature 6
                               metrics:
-                                  - metricName: COUNT_INPROGRESSISSUES_MEMBER
+                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN_ASSIGNED_TO_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
@@ -3782,7 +3782,7 @@ components:
                               visualizationConfig:
                                   label: Signature 7
                               metrics:
-                                  - metricName: COUNT_INPROGRESSISSUES_MEMBER
+                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN_ASSIGNED_TO_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
@@ -3796,7 +3796,7 @@ components:
                               visualizationConfig:
                                   label: Signature 8
                               metrics:
-                                  - metricName: COUNT_DONEISSUES_MEMBER
+                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
@@ -3811,7 +3811,7 @@ components:
                               visualizationConfig:
                                   label: Signature 9
                               metrics:
-                                  - metricName: COUNT_DONEISSUES_MEMBER
+                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
@@ -3826,7 +3826,7 @@ components:
                               visualizationConfig:
                                   label: Signature 10
                               metrics:
-                                  - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER
+                                  - metricName: MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_APPROVED_STATE_MERGED_BY_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_HIST_GQL_GITHUB_PULL_REQUESTS
                                           fetcherConfig:
@@ -3836,7 +3836,7 @@ components:
                                     processConfig:
                                         reviewState: APPROVED
                                         username: member1
-                                  - metricName: COUNT_PR_MERGED_MEMBER
+                                  - metricName: MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_MERGED_BY_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_HIST_GQL_GITHUB_PULL_REQUESTS
                                           fetcherConfig:
@@ -3849,7 +3849,7 @@ components:
                               visualizationConfig:
                                   label: Signature 11
                               metrics:
-                                  - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER
+                                  - metricName: MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_APPROVED_STATE_MERGED_BY_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_HIST_GQL_GITHUB_PULL_REQUESTS
                                           fetcherConfig:
@@ -3859,7 +3859,7 @@ components:
                                     processConfig:
                                         reviewState: APPROVED
                                         username: member2
-                                  - metricName: COUNT_PR_MERGED_MEMBER
+                                  - metricName: MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_MERGED_BY_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_HIST_GQL_GITHUB_PULL_REQUESTS
                                           fetcherConfig:
@@ -3872,7 +3872,7 @@ components:
                               visualizationConfig:
                                   label: Signature 12
                               metrics:
-                                  - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER
+                                  - metricName: MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_APPROVED_STATE_MERGED_BY_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_HIST_GQL_GITHUB_PULL_REQUESTS
                                           fetcherConfig:
@@ -3886,7 +3886,7 @@ components:
                               visualizationConfig:
                                   label: Signature 13
                               metrics:
-                                  - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER
+                                  - metricName: MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_APPROVED_STATE_MERGED_BY_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_HIST_GQL_GITHUB_PULL_REQUESTS
                                           fetcherConfig:
@@ -3900,7 +3900,7 @@ components:
                               visualizationConfig:
                                   label: Signature 14
                               metrics:
-                                  - metricName: COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER
+                                  - metricName: MT_COUNT_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_COMMENTED_OR_REVIEWED_BY_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_HIST_GQL_GITHUB_PULL_REQUESTS
                                           fetcherConfig:
@@ -3909,7 +3909,7 @@ components:
                                               token: YOUR_GITHUB_TOKEN
                                     processConfig:
                                         username: member1
-                                  - metricName: COUNT_PR
+                                  - metricName: MT_COUNT_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_NOT_AUTHORED_BY_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_HIST_GQL_GITHUB_PULL_REQUESTS
                                           fetcherConfig:
@@ -3922,7 +3922,7 @@ components:
                               visualizationConfig:
                                   label: Signature 15
                               metrics:
-                                  - metricName: COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER
+                                  - metricName: MT_COUNT_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_COMMENTED_OR_REVIEWED_BY_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_HIST_GQL_GITHUB_PULL_REQUESTS
                                           fetcherConfig:
@@ -3931,7 +3931,7 @@ components:
                                               token: YOUR_GITHUB_TOKEN
                                     processConfig:
                                         username: member2
-                                  - metricName: COUNT_PR
+                                  - metricName: MT_COUNT_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_NOT_AUTHORED_BY_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_HIST_GQL_GITHUB_PULL_REQUESTS
                                           fetcherConfig:
@@ -3944,7 +3944,7 @@ components:
                               visualizationConfig:
                                   label: Signature 16
                               metrics:
-                                  - metricName: COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER
+                                  - metricName: MT_COUNT_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_COMMENTED_OR_REVIEWED_BY_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_HIST_GQL_GITHUB_PULL_REQUESTS
                                           fetcherConfig:
@@ -3957,7 +3957,7 @@ components:
                               visualizationConfig:
                                   label: Signature 17
                               metrics:
-                                  - metricName: COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER
+                                  - metricName: MT_COUNT_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_COMMENTED_OR_REVIEWED_BY_MEMBER
                                     fetcherConfigs:
                                         - fetcherId: FT_HIST_GQL_GITHUB_PULL_REQUESTS
                                           fetcherConfig:
@@ -3983,12 +3983,12 @@ components:
                                     title: Correlation In Progress Issues with New Branch
                                     description: 'TPa - When an issue is moved to In Progress, a branch associated with this issue must be created. (by Team, Hourly)'
                                     example: 'If 4 out of 5 In Progress issues have an associated branch, the value is (4/5)*100 = 80%'
-                                numericExpression: '(COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)'
+                                numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
                                 comparator: null
                                 threshold: null
                                 window: null
                                 metrics:
-                                    - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                    - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                                       metricConfig:
                                           event:
                                               eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
@@ -4001,7 +4001,7 @@ components:
                                           aggregation:
                                               aggregatorType: count
                                               aggregatorConfig: {}
-                                    - metricName: COUNT_INPROGRESS_ISSUES
+                                    - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                       metricConfig:
                                           event:
                                               eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
@@ -4020,12 +4020,12 @@ components:
                                     title: Correlation Branches Associated to In Progress Issues
                                     description: 'TPb - Each issue In Progress must have a different branch associated with it. (by Team, Hourly)'
                                     example: 'If 3 unique branches are linked to 4 In Progress issues, the value is (3/4)*100 = 75%'
-                                numericExpression: '(COUNT_BRANCHES_ASSOCIATED_TO_INPROGRESS_ISSUES/COUNT_INPROGRESS_ISSUES*100)'
+                                numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_DIFFERENT_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
                                 comparator: null
                                 threshold: null
                                 window: null
                                 metrics:
-                                    - metricName: COUNT_BRANCHES_ASSOCIATED_TO_INPROGRESS_ISSUES
+                                    - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_DIFFERENT_BRANCHES_IN_PROGRESS_COLUMN
                                       metricConfig:
                                           event:
                                               eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_DIFFERENT_BRANCHES_BY_COLUMN
@@ -4038,7 +4038,7 @@ components:
                                           aggregation:
                                               aggregatorType: count
                                               aggregatorConfig: {}
-                                    - metricName: COUNT_INPROGRESS_ISSUES
+                                    - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                       metricConfig:
                                           event:
                                               eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
@@ -4057,12 +4057,12 @@ components:
                                     title: Correlation In Review Issues with Open PR
                                     description: 'TPc - When an issue is moved to In Review, a Pull Request associated with that issue must be created. (by Team, Hourly)'
                                     example: 'If 3 out of 4 In Review issues have an associated open PR, the value is (3/4)*100 = 75%'
-                                numericExpression: '(COUNT_INREVIEW_ISSUES_WITH_ASSOCIATED_OPEN_PR/COUNT_INREVIEW_ISSUES*100)'
+                                numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_OPEN_STATUS_IN_REVIEW_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_REVIEW_COLUMN*100)'
                                 comparator: null
                                 threshold: null
                                 window: null
                                 metrics:
-                                    - metricName: COUNT_INREVIEW_ISSUES_WITH_ASSOCIATED_OPEN_PR
+                                    - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_OPEN_STATUS_IN_REVIEW_COLUMN
                                       metricConfig:
                                           event:
                                               eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_CREATED_AFTER_DATE
@@ -4075,7 +4075,7 @@ components:
                                           aggregation:
                                               aggregatorType: count
                                               aggregatorConfig: {}
-                                    - metricName: COUNT_INREVIEW_ISSUES
+                                    - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_REVIEW_COLUMN
                                       metricConfig:
                                           event:
                                               eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
@@ -4094,12 +4094,12 @@ components:
                                     title: Correlation Done Issues with Merged PR
                                     description: 'TPd - When an issue is moved to Done, the Pull Request associated to the issue must be merged. (by Team, Hourly)'
                                     example: 'If 3 out of 4 Done issues have an associated merged PR, the value is (3/4)*100 = 75%'
-                                numericExpression: '(COUNT_DONE_ISSUES_WITH_ASSOCIATED_CLOSED_PR/COUNT_DONE_ISSUES*100)'
+                                numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_MERGED_STATUS_CLOSED_DONE_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_CLOSED_DONE_COLUMN*100)'
                                 comparator: null
                                 threshold: null
                                 window: null
                                 metrics:
-                                    - metricName: COUNT_DONE_ISSUES_WITH_ASSOCIATED_CLOSED_PR
+                                    - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_MERGED_STATUS_CLOSED_DONE_COLUMN
                                       metricConfig:
                                           event:
                                               eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_PULL_REQUESTS_BY_STATUS_BY_COLUMN_CREATED_AFTER_DATE
@@ -4112,7 +4112,7 @@ components:
                                           aggregation:
                                               aggregatorType: count
                                               aggregatorConfig: {}
-                                    - metricName: COUNT_DONE_ISSUES
+                                    - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_CLOSED_DONE_COLUMN
                                       metricConfig:
                                           event:
                                               eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
@@ -4131,12 +4131,12 @@ components:
                                     title: Number of In Progress Issues per Member
                                     description: 'TPe - Each developer should only be working on one issue at a time. (by Member, Hourly)'
                                     example: 'If a member has 2 issues In Progress, the value is 2'
-                                numericExpression: COUNT_INPROGRESSISSUES_MEMBER
+                                numericExpression: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN_ASSIGNED_TO_MEMBER
                                 comparator: null
                                 threshold: null
                                 window: null
                                 metrics:
-                                    - metricName: COUNT_INPROGRESSISSUES_MEMBER
+                                    - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN_ASSIGNED_TO_MEMBER
                                       metricConfig:
                                           event:
                                               eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
@@ -4155,12 +4155,12 @@ components:
                                     title: Number of Done Issues per Member Weekly
                                     description: 'TPf - Each developer should be finishing at least one issue per week. (by Member, Weekly)'
                                     example: 'If a member completed 2 issues this week, the value is 2'
-                                numericExpression: COUNT_DONEISSUES_MEMBER
+                                numericExpression: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                 comparator: null
                                 threshold: null
                                 window: null
                                 metrics:
-                                    - metricName: COUNT_DONEISSUES_MEMBER
+                                    - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                       metricConfig:
                                           event:
                                               eventId: EV_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEMBER
@@ -4179,12 +4179,12 @@ components:
                                     title: 'Correlation Approved Merged PRs vs Total Merged PRs (Team)'
                                     description: 'TPg - Each Pull Request should be approved before merging. (by Team, Weekly)'
                                     example: 'If 6 out of 8 merged PRs have at least one approved review, the value is (6/8)*100 = 75%'
-                                numericExpression: '(COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_TEAM/COUNT_PR_MERGED_TEAM*100)'
+                                numericExpression: '(MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_APPROVED_STATE/MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS*100)'
                                 comparator: null
                                 threshold: null
                                 window: null
                                 metrics:
-                                    - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_TEAM
+                                    - metricName: MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_APPROVED_STATE
                                       metricConfig:
                                           event:
                                               eventId: EV_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_BY_STATE_MERGED_BY_MEMBER
@@ -4195,7 +4195,7 @@ components:
                                           aggregation:
                                               aggregatorType: count
                                               aggregatorConfig: {}
-                                    - metricName: COUNT_PR_MERGED_TEAM
+                                    - metricName: MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS
                                       metricConfig:
                                           event:
                                               eventId: EV_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_MERGED_BY_MEMBER
@@ -4214,12 +4214,12 @@ components:
                                     title: 'Correlation Approved Merged PRs vs Total Merged PRs (Member)'
                                     description: 'TPh.1 - Each developer should only merge a Pull Request if it is approved. (by Member, Weekly)'
                                     example: 'If a member merged 4 PRs and 3 had approved reviews, the value is (3/4)*100 = 75%'
-                                numericExpression: '(COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER/COUNT_PR_MERGED_MEMBER*100)'
+                                numericExpression: '(MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_APPROVED_STATE_MERGED_BY_MEMBER/MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_MERGED_BY_MEMBER*100)'
                                 comparator: null
                                 threshold: null
                                 window: null
                                 metrics:
-                                    - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER
+                                    - metricName: MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_APPROVED_STATE_MERGED_BY_MEMBER
                                       metricConfig:
                                           event:
                                               eventId: EV_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_BY_STATE_MERGED_BY_MEMBER
@@ -4230,7 +4230,7 @@ components:
                                           aggregation:
                                               aggregatorType: count
                                               aggregatorConfig: {}
-                                    - metricName: COUNT_PR_MERGED_MEMBER
+                                    - metricName: MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_MERGED_BY_MEMBER
                                       metricConfig:
                                           event:
                                               eventId: EV_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_MERGED_BY_MEMBER
@@ -4249,12 +4249,12 @@ components:
                                     title: Number of Approved Merged PRs per Member
                                     description: 'TPh.2 - Each developer should only merge a Pull Request if it is approved. (by Member, Weekly)'
                                     example: 'If a member merged 3 PRs and 2 had approved reviews, the value is 2'
-                                numericExpression: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER
+                                numericExpression: MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_APPROVED_STATE_MERGED_BY_MEMBER
                                 comparator: null
                                 threshold: null
                                 window: null
                                 metrics:
-                                    - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER
+                                    - metricName: MT_COUNT_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_APPROVED_STATE_MERGED_BY_MEMBER
                                       metricConfig:
                                           event:
                                               eventId: EV_HIST_GQL_GITHUB_MERGED_PULL_REQUESTS_WITH_REVIEWS_BY_STATE_MERGED_BY_MEMBER
@@ -4273,12 +4273,12 @@ components:
                                     title: 'Correlation PRs Commented/Approved by Member vs Total PRs from Others'
                                     description: "TPi.1 - Each developer should add comments or approve several other teammates' open Pull Requests each week. (by Member, Weekly)"
                                     example: 'If there are 10 PRs from others and the member commented on 3, the value is (3/10)*100 = 30%'
-                                numericExpression: '(COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER/COUNT_PR*100)'
+                                numericExpression: '(MT_COUNT_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_COMMENTED_OR_REVIEWED_BY_MEMBER/MT_COUNT_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_NOT_AUTHORED_BY_MEMBER*100)'
                                 comparator: null
                                 threshold: null
                                 window: null
                                 metrics:
-                                    - metricName: COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER
+                                    - metricName: MT_COUNT_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_COMMENTED_OR_REVIEWED_BY_MEMBER
                                       metricConfig:
                                           event:
                                               eventId: EV_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_COMMENTED_OR_REVIEWED_BY_MEMBER
@@ -4289,7 +4289,7 @@ components:
                                           aggregation:
                                               aggregatorType: count
                                               aggregatorConfig: {}
-                                    - metricName: COUNT_PR
+                                    - metricName: MT_COUNT_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_NOT_AUTHORED_BY_MEMBER
                                       metricConfig:
                                           event:
                                               eventId: EV_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_NOT_AUTHORED_BY_MEMBER
@@ -4308,12 +4308,12 @@ components:
                                     title: Number of PRs Commented/Approved by Member
                                     description: "TPi.2 - Each developer should add comments or approve several other teammates' open Pull Requests each week. (by Member, Weekly)"
                                     example: 'If a member commented or approved 3 PRs from others, the value is 3'
-                                numericExpression: COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER
+                                numericExpression: MT_COUNT_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_COMMENTED_OR_REVIEWED_BY_MEMBER
                                 comparator: null
                                 threshold: null
                                 window: null
                                 metrics:
-                                    - metricName: COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER
+                                    - metricName: MT_COUNT_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_COMMENTED_OR_REVIEWED_BY_MEMBER
                                       metricConfig:
                                           event:
                                               eventId: EV_HIST_GQL_GITHUB_REVIEWABLE_PULL_REQUESTS_COMMENTED_OR_REVIEWED_BY_MEMBER
@@ -4338,9 +4338,9 @@ components:
                             title: Updated Title
                             description: Updated description.
                             example: Updated example.
-                        numericExpression: '(COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)'
+                        numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
                         metrics:
-                            - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                            - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                               metricConfig:
                                   event:
                                       eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
@@ -4353,7 +4353,7 @@ components:
                                   aggregation:
                                       aggregatorType: count
                                       aggregatorConfig: {}
-                            - metricName: COUNT_INPROGRESS_ISSUES
+                            - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                               metricConfig:
                                   event:
                                       eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
@@ -5609,7 +5609,7 @@ components:
                     type: string
                     description: Mathematical expression referencing metric names. No spaces allowed. Operators allowed are +-/*().
                     maxLength: 500
-                    example: (COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)
+                    example: (MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)
                 comparator:
                     type: string
                     nullable: true
@@ -5647,7 +5647,7 @@ components:
                     description: Name of the metric (3-100 characters)
                     minLength: 3
                     maxLength: 100
-                    example: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                    example: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                 metricConfig:
                     type: object
                     required:
@@ -5745,7 +5745,7 @@ components:
                 numericExpression:
                     type: string
                     maxLength: 500
-                    example: (COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)
+                    example: (MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)
                 comparator:
                     type: string
                     nullable: true
@@ -5778,7 +5778,7 @@ components:
                 metricName:
                     type: string
                     description: Name of the metric (must match a metric in the guarantee template)
-                    example: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                    example: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                 fetcherConfigs:
                     type: array
                     minItems: 1
@@ -6102,7 +6102,7 @@ components:
                     example: COMPLETED
                 numericExpression:
                     type: string
-                    example: COUNT_DONEISSUES_MEMBER
+                    example: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                 comparator:
                     type: string
                     enum: ['<', '>', '<=', '>=', '==', '!=']
@@ -6190,7 +6190,7 @@ components:
             properties:
                 metricName:
                     type: string
-                    example: COUNT_DONEISSUES_MEMBER
+                    example: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                 status:
                     type: string
                     enum: [PENDING, COMPUTED, UNAVAILABLE, FAILED]
@@ -6661,7 +6661,7 @@ components:
                         numericExpression:
                             type: string
                             description: Numeric expression from the guarantee template
-                            example: (COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)
+                            example: (MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)
                         comparator:
                             type: string
                             enum: ['<', '>', '<=', '>=', '==', '!=']
@@ -6810,7 +6810,7 @@ components:
                 numericExpression:
                     type: string
                     maxLength: 500
-                    example: (COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)
+                    example: (MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)
                 metrics:
                     type: array
                     minItems: 1
