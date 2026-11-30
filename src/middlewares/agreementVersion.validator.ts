@@ -59,8 +59,8 @@ const guaranteeNameValidation = body('signatures.*.guaranteeName')
     .withMessage('guaranteeName must be a string')
     .notEmpty()
     .withMessage('guaranteeName must not be empty')
-    .isLength({ min: 3, max: 100 })
-    .withMessage('name must be between 3 and 100 characters');
+    .isLength({ min: 3, max: 300 })
+    .withMessage('name must be between 3 and 300 characters');
 
 const signatureVisualizationConfigValidation = [
     body('signatures.*.visualizationConfig')

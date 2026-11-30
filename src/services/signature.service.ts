@@ -100,6 +100,7 @@ export const assembleBySignature = async (
                 );
                 return {
                     metricName: templateMetric.metricName,
+                    info: templateMetric.info,
                     metricConfig: {
                         event: {
                             eventId: templateMetric.metricConfig.event.eventId,

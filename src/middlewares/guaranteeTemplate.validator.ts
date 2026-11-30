@@ -77,8 +77,8 @@ const nameValidation = body('name')
     .withMessage('name must be a string')
     .notEmpty()
     .withMessage('name must not be empty')
-    .isLength({ min: 3, max: 100 })
-    .withMessage('name must be between 3 and 100 characters')
+    .isLength({ min: 3, max: 300 })
+    .withMessage('name must be between 3 and 300 characters')
     .matches(/^[A-Za-z0-9_-]+$/)
     .withMessage('name can only contain letters, numbers, hyphens and underscores');
 
@@ -91,35 +91,35 @@ const nullFieldValidation = (field: string) =>
             return true;
         });
 
-const infoValidation = [
-    body('info')
+const infoValidation = (path: string) => [
+    body(path)
         .exists({ checkNull: true })
-        .withMessage('info is required')
+        .withMessage(`${path} is required`)
         .isObject()
-        .withMessage('info must be an object'),
-    body('info.title')
+        .withMessage(`${path} must be an object`),
+    body(`${path}.title`)
         .exists({ checkNull: true })
-        .withMessage('info.title is required')
+        .withMessage(`${path}.title is required`)
         .isString()
-        .withMessage('info.title must be a string')
+        .withMessage(`${path}.title must be a string`)
         .notEmpty()
-        .withMessage('info.title must not be empty')
+        .withMessage(`${path}.title must not be empty`)
         .isLength({ min: 3, max: 200 })
-        .withMessage('info.title must be between 3 and 200 characters'),
-    body('info.description')
+        .withMessage(`${path}.title must be between 3 and 200 characters`),
+    body(`${path}.description`)
         .exists({ checkNull: true })
-        .withMessage('info.description is required')
+        .withMessage(`${path}.description is required`)
         .isString()
-        .withMessage('info.description must be a string')
+        .withMessage(`${path}.description must be a string`)
         .isLength({ max: 500 })
-        .withMessage('info.description must be at most 500 characters'),
-    body('info.example')
+        .withMessage(`${path}.description must be at most 500 characters`),
+    body(`${path}.example`)
         .exists({ checkNull: true })
-        .withMessage('info.example is required')
+        .withMessage(`${path}.example is required`)
         .isString()
-        .withMessage('info.example must be a string')
+        .withMessage(`${path}.example must be a string`)
         .isLength({ max: 500 })
-        .withMessage('info.example must be at most 500 characters'),
+        .withMessage(`${path}.example must be at most 500 characters`),
 ];
 
 const numericExpressionValidation = body('numericExpression')
@@ -145,6 +145,7 @@ const metricsStructureValidation = [
         .withMessage('metricName must be a string')
         .notEmpty()
         .withMessage('metricName must not be empty'),
+    ...infoValidation('metrics.*.info'),
     body('metrics.*.metricConfig')
         .exists({ checkNull: true })
         .withMessage('Each metric must have a metricConfig')
@@ -352,7 +353,7 @@ export const validateCreateGuaranteeTemplate = [
     nullFieldValidation('comparator'),
     nullFieldValidation('threshold'),
     nullFieldValidation('window'),
-    ...infoValidation,
+    ...infoValidation('info'),
     numericExpressionValidation,
     ...metricsStructureValidation,
     collectValidationErrors,
@@ -366,7 +367,7 @@ export const validateCreateGuaranteeTemplate = [
 export const validateUpdateGuaranteeTemplate = [
     // 1. Validation of the editable fields
     nameValidation,
-    ...infoValidation,
+    ...infoValidation('info'),
     numericExpressionValidation,
     ...metricsStructureValidation,
     collectValidationErrors,
