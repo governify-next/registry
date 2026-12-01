@@ -32,7 +32,10 @@ export const getAgreementTemplatesByOrganization = async (
             req.params.orgName,
         );
         const agreementTemplates =
-            await agreementTemplateService.getAgreementTemplatesByOrganization(organization!._id);
+            await agreementTemplateService.getAgreementTemplatesByOrganization(
+                organization!._id,
+                req.query.includePublicFromOthers === 'true',
+            );
         return sendSuccess(res, { data: agreementTemplates });
     } catch (err) {
         next(err);

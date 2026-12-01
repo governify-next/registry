@@ -1,4 +1,4 @@
-import { body, validationResult } from 'express-validator';
+import { body, query, validationResult } from 'express-validator';
 import { type Request, type Response, type NextFunction } from 'express';
 import * as agreementTemplateService from '../services/agreementTemplate.service.js';
 import * as guaranteeTemplateService from '../services/guaranteeTemplate.service.js';
@@ -201,6 +201,14 @@ export const existingAgreementTemplate = (getTemplateName: (req: Request) => str
 };
 
 // ─── Middleware ────────────────────────────────────────────────────
+
+export const validateGetAgreementTemplates = [
+    query('includePublicFromOthers')
+        .optional()
+        .isIn(['true', 'false'])
+        .withMessage('includePublicFromOthers must be true or false'),
+    collectValidationErrors,
+];
 
 export const validateCreateAgreementTemplate = [
     // Field validation

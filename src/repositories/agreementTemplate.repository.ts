@@ -24,6 +24,10 @@ export const getAgreementTemplatesByOrganization = async (orgId: Types.ObjectId)
     return await AgreementTemplate.find({ orgId: orgId });
 };
 
+export const getAgreementTemplatesByOrganizationOrPublic = async (orgId: Types.ObjectId) => {
+    return await AgreementTemplate.find({ $or: [{ orgId }, { isPublic: true }] });
+};
+
 export const updateAgreementTemplate = async (
     orgId: Types.ObjectId,
     agreementTemplateName: string,

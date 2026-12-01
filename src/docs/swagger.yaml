@@ -381,6 +381,16 @@ paths:
             description: |
                 Returns all agreement templates belonging to the specified organization,
                 each one assembled with its associated guarantees array.
+                With `includePublicFromOthers=true`, it also returns the public agreement templates of
+                the rest of organizations.
+            parameters:
+                - in: query
+                  name: includePublicFromOthers
+                  required: false
+                  schema:
+                      type: boolean
+                      default: false
+                  description: If `true`, also returns the public agreement templates of other organizations.
             responses:
                 '200':
                     description: List of agreement templates retrieved successfully
@@ -419,6 +429,8 @@ paths:
                                                       value: 1
                                                 anchorDate: '2024-01-01T00:00:00.000Z'
                                 error: null
+                '400':
+                    $ref: '#/components/responses/ValidationError'
                 '404':
                     $ref: '#/components/responses/OrganizationNotFound'
                 '500':

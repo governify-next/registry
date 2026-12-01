@@ -3,17 +3,23 @@ import * as agreementTemplateController from '../controllers/agreementTemplate.c
 import {
     existingAgreementTemplate,
     validateCreateAgreementTemplate,
+    validateGetAgreementTemplates,
     validateUpdateAgreementTemplate,
 } from '../middlewares/agreementTemplate.validator.js';
 import { existingOrganization } from '../middlewares/organization.validator.js';
-import { checkServiceAuthentication } from '../middlewares/authenticator.validator.js';
+import {
+    checkServiceAuthentication,
+    checkUserAuthentication,
+} from '../middlewares/authenticator.validator.js';
+import { anyOf } from '../middlewares/anyof.validator.js';
 
 export const agreementTemplateRoutes = Router();
 
 agreementTemplateRoutes.get(
     '/organizations/:orgName/agreementTemplates',
-    checkServiceAuthentication,
+    anyOf(checkUserAuthentication, checkServiceAuthentication),
     existingOrganization,
+    validateGetAgreementTemplates,
     agreementTemplateController.getAgreementTemplatesByOrganization,
 );
 

@@ -102,8 +102,13 @@ export const getCleanAgreementTemplateByOrganization = async (
     return template;
 };
 
-export const getAgreementTemplatesByOrganization = async (orgId: Types.ObjectId) => {
-    const templates = await agreementTemplateRepository.getAgreementTemplatesByOrganization(orgId);
+export const getAgreementTemplatesByOrganization = async (
+    orgId: Types.ObjectId,
+    includePublicFromOthers = false,
+) => {
+    const templates = includePublicFromOthers
+        ? await agreementTemplateRepository.getAgreementTemplatesByOrganizationOrPublic(orgId)
+        : await agreementTemplateRepository.getAgreementTemplatesByOrganization(orgId);
 
     return await Promise.all(templates.map((t) => assembleAgreementTemplate(t)));
 };
