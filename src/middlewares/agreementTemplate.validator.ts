@@ -58,8 +58,8 @@ const guaranteesStructureValidation = [
         .withMessage('guaranteeTemplateName must be a string')
         .notEmpty()
         .withMessage('guaranteeTemplateName must not be empty')
-        .isLength({ min: 3, max: 100 })
-        .withMessage('guaranteeTemplateName must be between 3 and 100 characters'),
+        .isLength({ min: 3, max: 300 })
+        .withMessage('guaranteeTemplateName must be between 3 and 300 characters'),
     body('guarantees.*.comparator')
         .exists({ checkNull: true })
         .withMessage('Each guarantee entry must have a comparator')

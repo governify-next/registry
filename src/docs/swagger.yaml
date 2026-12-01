@@ -93,36 +93,44 @@ paths:
                                 appCode: SUCCESS
                                 data:
                                     - _id: 665e5f6a7b8c9d0e1f2a3b4c
-                                      name: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                                      name: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                       info:
-                                          title: Correlation In Progress Issues with New Branch
-                                          description: 'TPa - When an issue is moved to In Progress, a branch associated with this issue must be created. (by Team, Hourly)'
-                                          example: 'If 4 out of 5 In Progress issues have an associated branch, the value is (4/5)*100 = 80%'
-                                      numericExpression: '(COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)'
+                                          title: Percentage of In Progress Issues with Branches by Team
+                                          description: 'When an issue is moved to In Progress, a branch associated to this issue must be created.'
+                                          example: 'If, of the 4 In Progress issues (#1, #2, #3 and #4), 3 have an associated branch (#1, #2 and #3), the value is (3/4)*100 = 75%'
+                                      numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
                                       comparator: null
                                       threshold: null
                                       window: null
                                       __v: 0
                                       metrics:
-                                          - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                          - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
+                                            info:
+                                                title: Count of In Progress Issues with Branches
+                                                description: 'Number of issues in In Progress that have at least one associated branch.'
+                                                example: 'If columns is ["In Progress"], from #1, #2 and #3 (In Progress, with branch), #4 (In Progress, no branch) and #5 (Done, with branch) the event returns #1, #2 and #3, so the value is 3'
                                             metricConfig:
                                                 event:
-                                                    eventId: EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_BRANCHES
+                                                    eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
                                                     fetcherConfigs:
-                                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                        - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                           fetcherConfig: null
-                                                        - fetcherId: FT_GQL_GITHUB_ISSUES
+                                                        - fetcherId: FT_SNAP_GQL_GITHUB_ISSUES
                                                           fetcherConfig: null
                                                     processConfig: null
                                                 aggregation:
                                                     aggregatorType: count
                                                     aggregatorConfig: {}
-                                          - metricName: COUNT_INPROGRESS_ISSUES
+                                          - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
+                                            info:
+                                                title: Count of In Progress Issues
+                                                description: 'Number of issues in In Progress.'
+                                                example: 'If columns is ["In Progress"], from #1 and #2 (In Progress, alice), #3 and #4 (In Progress, bob) and #5 (Done, alice) the event returns #1, #2, #3 and #4, so the value is 4'
                                             metricConfig:
                                                 event:
-                                                    eventId: EV_ZENHUB_ISSUES_BY_COLUMN
+                                                    eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
                                                     fetcherConfigs:
-                                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                        - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                           fetcherConfig: null
                                                     processConfig: null
                                                 aggregation:
@@ -164,36 +172,44 @@ paths:
                                 appCode: SUCCESS
                                 data:
                                     _id: 665e5f6a7b8c9d0e1f2a3b4c
-                                    name: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                                    name: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                     info:
-                                        title: Correlation In Progress Issues with New Branch
-                                        description: 'TPa - When an issue is moved to In Progress, a branch associated with this issue must be created. (by Team, Hourly)'
-                                        example: 'If 4 out of 5 In Progress issues have an associated branch, the value is (4/5)*100 = 80%'
-                                    numericExpression: '(COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)'
+                                        title: Percentage of In Progress Issues with Branches by Team
+                                        description: 'When an issue is moved to In Progress, a branch associated to this issue must be created.'
+                                        example: 'If, of the 4 In Progress issues (#1, #2, #3 and #4), 3 have an associated branch (#1, #2 and #3), the value is (3/4)*100 = 75%'
+                                    numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
                                     comparator: null
                                     threshold: null
                                     window: null
                                     __v: 0
                                     metrics:
-                                        - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                        - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
+                                          info:
+                                              title: Count of In Progress Issues with Branches
+                                              description: 'Number of issues in In Progress that have at least one associated branch.'
+                                              example: 'If columns is ["In Progress"], from #1, #2 and #3 (In Progress, with branch), #4 (In Progress, no branch) and #5 (Done, with branch) the event returns #1, #2 and #3, so the value is 3'
                                           metricConfig:
                                               event:
-                                                  eventId: EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_BRANCHES
+                                                  eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
                                                   fetcherConfigs:
-                                                      - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                      - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                         fetcherConfig: null
-                                                      - fetcherId: FT_GQL_GITHUB_ISSUES
+                                                      - fetcherId: FT_SNAP_GQL_GITHUB_ISSUES
                                                         fetcherConfig: null
                                                   processConfig: null
                                               aggregation:
                                                   aggregatorType: count
                                                   aggregatorConfig: {}
-                                        - metricName: COUNT_INPROGRESS_ISSUES
+                                        - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
+                                          info:
+                                              title: Count of In Progress Issues
+                                              description: 'Number of issues in In Progress.'
+                                              example: 'If columns is ["In Progress"], from #1 and #2 (In Progress, alice), #3 and #4 (In Progress, bob) and #5 (Done, alice) the event returns #1, #2, #3 and #4, so the value is 4'
                                           metricConfig:
                                               event:
-                                                  eventId: EV_ZENHUB_ISSUES_BY_COLUMN
+                                                  eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
                                                   fetcherConfigs:
-                                                      - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                      - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                         fetcherConfig: null
                                                   processConfig: null
                                               aggregation:
@@ -266,36 +282,44 @@ paths:
                                 appCode: SUCCESS
                                 data:
                                     _id: 665e5f6a7b8c9d0e1f2a3b4c
-                                    name: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                                    name: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                     info:
                                         title: Updated Title
                                         description: Updated description.
                                         example: Updated example.
-                                    numericExpression: '(COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)'
+                                    numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
                                     comparator: null
                                     threshold: null
                                     window: null
                                     __v: 0
                                     metrics:
-                                        - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                        - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
+                                          info:
+                                              title: Count of In Progress Issues with Branches
+                                              description: 'Number of issues in In Progress that have at least one associated branch.'
+                                              example: 'If columns is ["In Progress"], from #1, #2 and #3 (In Progress, with branch), #4 (In Progress, no branch) and #5 (Done, with branch) the event returns #1, #2 and #3, so the value is 3'
                                           metricConfig:
                                               event:
-                                                  eventId: EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_BRANCHES
+                                                  eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
                                                   fetcherConfigs:
-                                                      - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                      - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                         fetcherConfig: null
-                                                      - fetcherId: FT_GQL_GITHUB_ISSUES
+                                                      - fetcherId: FT_SNAP_GQL_GITHUB_ISSUES
                                                         fetcherConfig: null
                                                   processConfig: null
                                               aggregation:
                                                   aggregatorType: count
                                                   aggregatorConfig: {}
-                                        - metricName: COUNT_INPROGRESS_ISSUES
+                                        - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
+                                          info:
+                                              title: Count of In Progress Issues
+                                              description: 'Number of issues in In Progress.'
+                                              example: 'If columns is ["In Progress"], from #1 and #2 (In Progress, alice), #3 and #4 (In Progress, bob) and #5 (Done, alice) the event returns #1, #2, #3 and #4, so the value is 4'
                                           metricConfig:
                                               event:
-                                                  eventId: EV_ZENHUB_ISSUES_BY_COLUMN
+                                                  eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
                                                   fetcherConfigs:
-                                                      - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                      - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                         fetcherConfig: null
                                                   processConfig: null
                                               aggregation:
@@ -385,103 +409,13 @@ paths:
                                       isPublic: true
                                       __v: 0
                                       guarantees:
-                                          - guaranteeTemplateName: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                                          - guaranteeTemplateName: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                             evolutiveWindow: null
                                             comparator: '>='
                                             threshold: 75
                                             window:
                                                 period:
                                                     - unit: hour
-                                                      value: 1
-                                                anchorDate: '2024-01-01T00:00:00.000Z'
-                                          - guaranteeTemplateName: CORRELATION_BRANCHESASSOCIATED_INPROGRESSISSUES
-                                            evolutiveWindow: null
-                                            comparator: '>='
-                                            threshold: 75
-                                            window:
-                                                period:
-                                                    - unit: hour
-                                                      value: 1
-                                                anchorDate: '2024-01-01T00:00:00.000Z'
-                                          - guaranteeTemplateName: CORRELATION_INREVIEWISSUES_OPENPR
-                                            evolutiveWindow: null
-                                            comparator: '>='
-                                            threshold: 75
-                                            window:
-                                                period:
-                                                    - unit: hour
-                                                      value: 1
-                                                anchorDate: '2024-01-01T00:00:00.000Z'
-                                          - guaranteeTemplateName: CORRELATION_DONEISSUES_MERGEDPR
-                                            evolutiveWindow: null
-                                            comparator: '>='
-                                            threshold: 75
-                                            window:
-                                                period:
-                                                    - unit: hour
-                                                      value: 1
-                                                anchorDate: '2024-01-01T00:00:00.000Z'
-                                          - guaranteeTemplateName: NUMBER_INPROGRESSISSUES_HOURLY_UNDER_1
-                                            evolutiveWindow: null
-                                            comparator: '<='
-                                            threshold: 1
-                                            window:
-                                                period:
-                                                    - unit: hour
-                                                      value: 1
-                                                anchorDate: '2024-01-01T00:00:00.000Z'
-                                          - guaranteeTemplateName: NUMBER_DONEISSUES_WEEKLY_OVER_1
-                                            evolutiveWindow: null
-                                            comparator: '>='
-                                            threshold: 1
-                                            window:
-                                                period:
-                                                    - unit: week
-                                                      value: 1
-                                                anchorDate: '2024-01-01T00:00:00.000Z'
-                                          - guaranteeTemplateName: CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_TEAM
-                                            evolutiveWindow: null
-                                            comparator: '>='
-                                            threshold: 75
-                                            window:
-                                                period:
-                                                    - unit: week
-                                                      value: 1
-                                                anchorDate: '2024-01-01T00:00:00.000Z'
-                                          - guaranteeTemplateName: CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_MEMBER
-                                            evolutiveWindow: null
-                                            comparator: '>='
-                                            threshold: 75
-                                            window:
-                                                period:
-                                                    - unit: week
-                                                      value: 1
-                                                anchorDate: '2024-01-01T00:00:00.000Z'
-                                          - guaranteeTemplateName: NUMBER_APPROVEDMERGEDPULLREQUEST_MEMBER
-                                            evolutiveWindow: null
-                                            comparator: '>='
-                                            threshold: 1
-                                            window:
-                                                period:
-                                                    - unit: week
-                                                      value: 1
-                                                anchorDate: '2024-01-01T00:00:00.000Z'
-                                          - guaranteeTemplateName: CORRELATION_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER_AND_COUNTPR
-                                            evolutiveWindow: null
-                                            comparator: '>='
-                                            threshold: 20
-                                            window:
-                                                period:
-                                                    - unit: week
-                                                      value: 1
-                                                anchorDate: '2024-01-01T00:00:00.000Z'
-                                          - guaranteeTemplateName: NUMBER_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER
-                                            evolutiveWindow: null
-                                            comparator: '>='
-                                            threshold: 1
-                                            window:
-                                                period:
-                                                    - unit: week
                                                       value: 1
                                                 anchorDate: '2024-01-01T00:00:00.000Z'
                                 error: null
@@ -527,103 +461,13 @@ paths:
                                     isPublic: true
                                     __v: 0
                                     guarantees:
-                                        - guaranteeTemplateName: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                                        - guaranteeTemplateName: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                           evolutiveWindow: null
                                           comparator: '>='
                                           threshold: 75
                                           window:
                                               period:
                                                   - unit: hour
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: CORRELATION_BRANCHESASSOCIATED_INPROGRESSISSUES
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 75
-                                          window:
-                                              period:
-                                                  - unit: hour
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: CORRELATION_INREVIEWISSUES_OPENPR
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 75
-                                          window:
-                                              period:
-                                                  - unit: hour
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: CORRELATION_DONEISSUES_MERGEDPR
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 75
-                                          window:
-                                              period:
-                                                  - unit: hour
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: NUMBER_INPROGRESSISSUES_HOURLY_UNDER_1
-                                          evolutiveWindow: null
-                                          comparator: '<='
-                                          threshold: 1
-                                          window:
-                                              period:
-                                                  - unit: hour
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: NUMBER_DONEISSUES_WEEKLY_OVER_1
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 1
-                                          window:
-                                              period:
-                                                  - unit: week
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_TEAM
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 75
-                                          window:
-                                              period:
-                                                  - unit: week
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_MEMBER
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 75
-                                          window:
-                                              period:
-                                                  - unit: week
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: NUMBER_APPROVEDMERGEDPULLREQUEST_MEMBER
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 1
-                                          window:
-                                              period:
-                                                  - unit: week
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: CORRELATION_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER_AND_COUNTPR
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 20
-                                          window:
-                                              period:
-                                                  - unit: week
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: NUMBER_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 1
-                                          window:
-                                              period:
-                                                  - unit: week
                                                     value: 1
                                               anchorDate: '2024-01-01T00:00:00.000Z'
                                 error: null
@@ -701,103 +545,13 @@ paths:
                                     isPublic: false
                                     __v: 0
                                     guarantees:
-                                        - guaranteeTemplateName: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                                        - guaranteeTemplateName: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                           evolutiveWindow: null
                                           comparator: '>='
                                           threshold: 75
                                           window:
                                               period:
                                                   - unit: hour
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: CORRELATION_BRANCHESASSOCIATED_INPROGRESSISSUES
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 75
-                                          window:
-                                              period:
-                                                  - unit: hour
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: CORRELATION_INREVIEWISSUES_OPENPR
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 75
-                                          window:
-                                              period:
-                                                  - unit: hour
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: CORRELATION_DONEISSUES_MERGEDPR
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 75
-                                          window:
-                                              period:
-                                                  - unit: hour
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: NUMBER_INPROGRESSISSUES_HOURLY_UNDER_1
-                                          evolutiveWindow: null
-                                          comparator: '<='
-                                          threshold: 1
-                                          window:
-                                              period:
-                                                  - unit: hour
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: NUMBER_DONEISSUES_WEEKLY_OVER_1
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 1
-                                          window:
-                                              period:
-                                                  - unit: week
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_TEAM
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 75
-                                          window:
-                                              period:
-                                                  - unit: week
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_MEMBER
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 75
-                                          window:
-                                              period:
-                                                  - unit: week
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: NUMBER_APPROVEDMERGEDPULLREQUEST_MEMBER
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 1
-                                          window:
-                                              period:
-                                                  - unit: week
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: CORRELATION_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER_AND_COUNTPR
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 20
-                                          window:
-                                              period:
-                                                  - unit: week
-                                                    value: 1
-                                              anchorDate: '2024-01-01T00:00:00.000Z'
-                                        - guaranteeTemplateName: NUMBER_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER
-                                          evolutiveWindow: null
-                                          comparator: '>='
-                                          threshold: 1
-                                          window:
-                                              period:
-                                                  - unit: week
                                                     value: 1
                                               anchorDate: '2024-01-01T00:00:00.000Z'
                                 error: null
@@ -1515,12 +1269,12 @@ paths:
                                                 visualizationConfig:
                                                     label: Team A
                                                 guarantee:
-                                                    name: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                                                    name: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                                     info:
-                                                        title: Correlation In Progress Issues with New Branch
-                                                        description: When an issue moves to In Progress, an associated branch must be created.
-                                                        example: If 4 of 5 issues have a branch, the result is 80%.
-                                                    numericExpression: '(COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)'
+                                                        title: Percentage of In Progress Issues with Branches by Team
+                                                        description: 'When an issue is moved to In Progress, a branch associated to this issue must be created.'
+                                                        example: 'If, of the 4 In Progress issues (#1, #2, #3 and #4), 3 have an associated branch (#1, #2 and #3), the value is (3/4)*100 = 75%'
+                                                    numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
                                                     comparator: '>='
                                                     threshold: 75
                                                     window:
@@ -1529,38 +1283,46 @@ paths:
                                                               value: 1
                                                         anchorDate: '2024-01-01T00:00:00.000Z'
                                                     metrics:
-                                                        - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                                        - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
+                                                          info:
+                                                              title: Count of In Progress Issues with Branches
+                                                              description: 'Number of issues in In Progress that have at least one associated branch.'
+                                                              example: 'If columns is ["In Progress"], from #1, #2 and #3 (In Progress, with branch), #4 (In Progress, no branch) and #5 (Done, with branch) the event returns #1, #2 and #3, so the value is 3'
                                                           metricConfig:
                                                               event:
-                                                                  eventId: EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_BRANCHES
+                                                                  eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
                                                                   fetcherConfigs:
-                                                                      - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                                      - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                                         fetcherConfig: null
-                                                                      - fetcherId: FT_GQL_GITHUB_ISSUES
+                                                                      - fetcherId: FT_SNAP_GQL_GITHUB_ISSUES
                                                                         fetcherConfig: null
                                                                   processConfig: null
                                                               aggregation:
                                                                   aggregatorType: count
                                                                   aggregatorConfig: {}
-                                                        - metricName: COUNT_INPROGRESS_ISSUES
+                                                        - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
+                                                          info:
+                                                              title: Count of In Progress Issues
+                                                              description: 'Number of issues in In Progress.'
+                                                              example: 'If columns is ["In Progress"], from #1 and #2 (In Progress, alice), #3 and #4 (In Progress, bob) and #5 (Done, alice) the event returns #1, #2, #3 and #4, so the value is 4'
                                                           metricConfig:
                                                               event:
-                                                                  eventId: EV_ZENHUB_ISSUES_BY_COLUMN
+                                                                  eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
                                                                   fetcherConfigs:
-                                                                      - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                                      - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                                         fetcherConfig: null
                                                                   processConfig: null
                                                               aggregation:
                                                                   aggregatorType: count
                                                                   aggregatorConfig: {}
                                                 metrics:
-                                                    - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                                    - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                                                       fetcherConfigs:
-                                                          - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                          - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                             fetcherConfig:
                                                                 workspaceId: YOUR_ZENHUB_WORKSPACE_ID
                                                                 token: YOUR_ZENHUB_TOKEN
-                                                          - fetcherId: FT_GQL_GITHUB_ISSUES
+                                                          - fetcherId: FT_SNAP_GQL_GITHUB_ISSUES
                                                             fetcherConfig:
                                                                 owner: universidad-sevilla
                                                                 repository: L1-01-project
@@ -1568,9 +1330,9 @@ paths:
                                                       processConfig:
                                                           columns:
                                                               - In Progress
-                                                    - metricName: COUNT_INPROGRESS_ISSUES
+                                                    - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                                       fetcherConfigs:
-                                                          - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                          - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                             fetcherConfig:
                                                                 workspaceId: YOUR_ZENHUB_WORKSPACE_ID
                                                                 token: YOUR_ZENHUB_TOKEN
@@ -1695,12 +1457,12 @@ paths:
                                               visualizationConfig:
                                                   label: Team A
                                               guarantee:
-                                                  name: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                                                  name: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                                   info:
-                                                      title: Correlation In Progress Issues with New Branch
-                                                      description: When an issue moves to In Progress, an associated branch must be created.
-                                                      example: If 4 of 5 issues have a branch, the result is 80%.
-                                                  numericExpression: '(COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)'
+                                                      title: Percentage of In Progress Issues with Branches by Team
+                                                      description: 'When an issue is moved to In Progress, a branch associated to this issue must be created.'
+                                                      example: 'If, of the 4 In Progress issues (#1, #2, #3 and #4), 3 have an associated branch (#1, #2 and #3), the value is (3/4)*100 = 75%'
+                                                  numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
                                                   comparator: '>='
                                                   threshold: 75
                                                   window:
@@ -1709,38 +1471,46 @@ paths:
                                                             value: 1
                                                       anchorDate: '2024-01-01T00:00:00.000Z'
                                                   metrics:
-                                                      - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                                      - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
+                                                        info:
+                                                            title: Count of In Progress Issues with Branches
+                                                            description: 'Number of issues in In Progress that have at least one associated branch.'
+                                                            example: 'If columns is ["In Progress"], from #1, #2 and #3 (In Progress, with branch), #4 (In Progress, no branch) and #5 (Done, with branch) the event returns #1, #2 and #3, so the value is 3'
                                                         metricConfig:
                                                             event:
-                                                                eventId: EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_BRANCHES
+                                                                eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
                                                                 fetcherConfigs:
-                                                                    - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                                    - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                                       fetcherConfig: null
-                                                                    - fetcherId: FT_GQL_GITHUB_ISSUES
+                                                                    - fetcherId: FT_SNAP_GQL_GITHUB_ISSUES
                                                                       fetcherConfig: null
                                                                 processConfig: null
                                                             aggregation:
                                                                 aggregatorType: count
                                                                 aggregatorConfig: {}
-                                                      - metricName: COUNT_INPROGRESS_ISSUES
+                                                      - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
+                                                        info:
+                                                            title: Count of In Progress Issues
+                                                            description: 'Number of issues in In Progress.'
+                                                            example: 'If columns is ["In Progress"], from #1 and #2 (In Progress, alice), #3 and #4 (In Progress, bob) and #5 (Done, alice) the event returns #1, #2, #3 and #4, so the value is 4'
                                                         metricConfig:
                                                             event:
-                                                                eventId: EV_ZENHUB_ISSUES_BY_COLUMN
+                                                                eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
                                                                 fetcherConfigs:
-                                                                    - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                                    - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                                       fetcherConfig: null
                                                                 processConfig: null
                                                             aggregation:
                                                                 aggregatorType: count
                                                                 aggregatorConfig: {}
                                               metrics:
-                                                  - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                                                     fetcherConfigs:
-                                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                        - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                           fetcherConfig:
                                                               workspaceId: YOUR_ZENHUB_WORKSPACE_ID
                                                               token: YOUR_ZENHUB_TOKEN
-                                                        - fetcherId: FT_GQL_GITHUB_ISSUES
+                                                        - fetcherId: FT_SNAP_GQL_GITHUB_ISSUES
                                                           fetcherConfig:
                                                               owner: universidad-sevilla
                                                               repository: L1-01-project
@@ -1748,9 +1518,9 @@ paths:
                                                     processConfig:
                                                         columns:
                                                             - In Progress
-                                                  - metricName: COUNT_INPROGRESS_ISSUES
+                                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                                     fetcherConfigs:
-                                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                        - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                           fetcherConfig:
                                                               workspaceId: YOUR_ZENHUB_WORKSPACE_ID
                                                               token: YOUR_ZENHUB_TOKEN
@@ -2006,7 +1776,7 @@ paths:
                                     date: '2026-05-21T00:00:00.000Z'
                                     consolidated: true
                                     status: COMPLETED
-                                    numericExpression: COUNT_DONEISSUES_MEMBER
+                                    numericExpression: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                     comparator: '>='
                                     threshold: 1
                                     replacedNumericExpression: '2'
@@ -2018,7 +1788,7 @@ paths:
                                               value: 1
                                         anchorDate: '2026-05-14T00:00:00.000Z'
                                     metrics:
-                                        - metricName: COUNT_DONEISSUES_MEMBER
+                                        - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                           status: COMPUTED
                                           value: 2
                                           evidences: []
@@ -2223,16 +1993,20 @@ paths:
                                       numericExpressionValue: null
                                       complianceStatus: INDETERMINATE
                                       metrics:
-                                          - metricName: COUNT_DONEISSUES_MEMBER
+                                          - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
+                                            info:
+                                                title: Count of Closed and Done Issues Updated in Period Assigned per Member
+                                                description: 'Number of issues in the Closed and Done columns updated in the period and assigned to each member.'
+                                                example: 'If a member moved 3 issues to Done in the period, the value is 3.'
                                             status: UNAVAILABLE
                                             value: null
                                             evidences: []
                                             errorMessage: null
                                             metricConfig:
                                                 event:
-                                                    eventId: EV_ZENHUB_ISSUES_BY_COLUMN_FILTERED_BY_UPDATED_AT_DATE_ASSOCIATED_TO_MEMBER
+                                                    eventId: EV_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEMBER
                                                     fetcherConfigs:
-                                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                        - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                           fetcherConfig:
                                                               workspaceId: YOUR_ZENHUB_WORKSPACE_ID
                                                           fetchResult:
@@ -2412,7 +2186,7 @@ paths:
                                       date: '2026-05-21T00:00:00.000Z'
                                       consolidated: true
                                       status: COMPLETED
-                                      numericExpression: COUNT_DONEISSUES_MEMBER
+                                      numericExpression: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                       comparator: '>='
                                       threshold: 1
                                       replacedNumericExpression: '2'
@@ -2424,16 +2198,20 @@ paths:
                                               - unit: week
                                                 value: 1
                                       metrics:
-                                          - metricName: COUNT_DONEISSUES_MEMBER
+                                          - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
+                                            info:
+                                                title: Count of Closed and Done Issues Updated in Period Assigned per Member
+                                                description: 'Number of issues in the Closed and Done columns updated in the period and assigned to each member.'
+                                                example: 'If a member moved 3 issues to Done in the period, the value is 3.'
                                             status: COMPUTED
                                             value: 2
                                             evidences: []
                                             errorMessage: null
                                             metricConfig:
                                                 event:
-                                                    eventId: EV_ZENHUB_ISSUES_BY_COLUMN_FILTERED_BY_UPDATED_AT_DATE_ASSOCIATED_TO_MEMBER
+                                                    eventId: EV_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEMBER
                                                     fetcherConfigs:
-                                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                        - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                           fetcherConfig:
                                                               workspaceId: YOUR_ZENHUB_WORKSPACE_ID
                                                           fetchResult:
@@ -2479,7 +2257,7 @@ paths:
                                       date: '2026-05-21T00:00:00.000Z'
                                       consolidated: true
                                       status: FAILED
-                                      numericExpression: COUNT_DONEISSUES_MEMBER
+                                      numericExpression: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                                       comparator: '>='
                                       threshold: 1
                                       replacedNumericExpression: null
@@ -2491,16 +2269,20 @@ paths:
                                               - unit: week
                                                 value: 1
                                       metrics:
-                                          - metricName: COUNT_DONEISSUES_MEMBER
+                                          - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
+                                            info:
+                                                title: Count of Closed and Done Issues Updated in Period Assigned per Member
+                                                description: 'Number of issues in the Closed and Done columns updated in the period and assigned to each member.'
+                                                example: 'If a member moved 3 issues to Done in the period, the value is 3.'
                                             status: FAILED
                                             value: null
                                             evidences: []
                                             errorMessage: null
                                             metricConfig:
                                                 event:
-                                                    eventId: EV_ZENHUB_ISSUES_BY_COLUMN_FILTERED_BY_UPDATED_AT_DATE_ASSOCIATED_TO_MEMBER
+                                                    eventId: EV_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEMBER
                                                     fetcherConfigs:
-                                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                                        - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                                           fetcherConfig:
                                                               workspaceId: YOUR_ZENHUB_WORKSPACE_ID
                                                           fetchResult:
@@ -3101,7 +2883,7 @@ paths:
                                 httpStatus: 200
                                 appCode: SUCCESS
                                 data:
-                                    - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                    - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                       fetcherConfig:
                                           workspaceId: YOUR_ZENHUB_WORKSPACE_ID
                                       consolidationDates:
@@ -3179,7 +2961,7 @@ paths:
                                     - _id: 665e5f6a7b8c9d0e1f2a3b5a
                                       script: fetchFetcher
                                       inputArgs:
-                                          fetcherId: FT_GQL_ZENHUB_ISSUES
+                                          fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
                                               workspaceId: YOUR_ZENHUB_WORKSPACE_ID
                                           orgId: 665e5f6a7b8c9d0e1f2a3b40
@@ -3273,7 +3055,7 @@ components:
             description: Unique name of the guarantee template
             schema:
                 type: string
-            example: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+            example: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
         agreementTemplateName:
             name: agreementTemplateName
             in: path
@@ -3489,103 +3271,13 @@ components:
                         description: Team Practices Agreement for Universidad de Sevilla PSG2 2025-2026
                         isPublic: true
                         guarantees:
-                            - guaranteeTemplateName: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                            - guaranteeTemplateName: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                               evolutiveWindow: null
                               comparator: '>='
                               threshold: 75
                               window:
                                   period:
                                       - unit: hour
-                                        value: 1
-                                  anchorDate: '2024-01-01T00:00:00.000Z'
-                            - guaranteeTemplateName: CORRELATION_BRANCHESASSOCIATED_INPROGRESSISSUES
-                              evolutiveWindow: null
-                              comparator: '>='
-                              threshold: 75
-                              window:
-                                  period:
-                                      - unit: hour
-                                        value: 1
-                                  anchorDate: '2024-01-01T00:00:00.000Z'
-                            - guaranteeTemplateName: CORRELATION_INREVIEWISSUES_OPENPR
-                              evolutiveWindow: null
-                              comparator: '>='
-                              threshold: 75
-                              window:
-                                  period:
-                                      - unit: hour
-                                        value: 1
-                                  anchorDate: '2024-01-01T00:00:00.000Z'
-                            - guaranteeTemplateName: CORRELATION_DONEISSUES_MERGEDPR
-                              evolutiveWindow: null
-                              comparator: '>='
-                              threshold: 75
-                              window:
-                                  period:
-                                      - unit: hour
-                                        value: 1
-                                  anchorDate: '2024-01-01T00:00:00.000Z'
-                            - guaranteeTemplateName: NUMBER_INPROGRESSISSUES_HOURLY_UNDER_1
-                              evolutiveWindow: null
-                              comparator: '<='
-                              threshold: 1
-                              window:
-                                  period:
-                                      - unit: hour
-                                        value: 1
-                                  anchorDate: '2024-01-01T00:00:00.000Z'
-                            - guaranteeTemplateName: NUMBER_DONEISSUES_WEEKLY_OVER_1
-                              evolutiveWindow: null
-                              comparator: '>='
-                              threshold: 1
-                              window:
-                                  period:
-                                      - unit: week
-                                        value: 1
-                                  anchorDate: '2024-01-01T00:00:00.000Z'
-                            - guaranteeTemplateName: CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_TEAM
-                              evolutiveWindow: null
-                              comparator: '>='
-                              threshold: 75
-                              window:
-                                  period:
-                                      - unit: week
-                                        value: 1
-                                  anchorDate: '2024-01-01T00:00:00.000Z'
-                            - guaranteeTemplateName: CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_MEMBER
-                              evolutiveWindow: null
-                              comparator: '>='
-                              threshold: 75
-                              window:
-                                  period:
-                                      - unit: week
-                                        value: 1
-                                  anchorDate: '2024-01-01T00:00:00.000Z'
-                            - guaranteeTemplateName: NUMBER_APPROVEDMERGEDPULLREQUEST_MEMBER
-                              evolutiveWindow: null
-                              comparator: '>='
-                              threshold: 1
-                              window:
-                                  period:
-                                      - unit: week
-                                        value: 1
-                                  anchorDate: '2024-01-01T00:00:00.000Z'
-                            - guaranteeTemplateName: CORRELATION_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER_AND_COUNTPR
-                              evolutiveWindow: null
-                              comparator: '>='
-                              threshold: 20
-                              window:
-                                  period:
-                                      - unit: week
-                                        value: 1
-                                  anchorDate: '2024-01-01T00:00:00.000Z'
-                            - guaranteeTemplateName: NUMBER_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER
-                              evolutiveWindow: null
-                              comparator: '>='
-                              threshold: 1
-                              window:
-                                  period:
-                                      - unit: week
                                         value: 1
                                   anchorDate: '2024-01-01T00:00:00.000Z'
 
@@ -3631,17 +3323,17 @@ components:
                                 initial: '2024-01-01T00:00:00.000Z'
                                 end: '2024-12-31T23:59:59.000Z'
                         signatures:
-                            - guaranteeName: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                            - guaranteeName: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                               visualizationConfig:
                                   label: Signature 1
                               metrics:
-                                  - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                                     fetcherConfigs:
-                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                        - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
                                               workspaceId: YOUR_ZENHUB_WORKSPACE_ID
                                               token: YOUR_ZENHUB_TOKEN
-                                        - fetcherId: FT_GQL_GITHUB_ISSUES
+                                        - fetcherId: FT_SNAP_GQL_GITHUB_ISSUES
                                           fetcherConfig:
                                               owner: universidad-sevilla
                                               repository: L1-01-project
@@ -3649,323 +3341,15 @@ components:
                                     processConfig:
                                         columns:
                                             - In Progress
-                                  - metricName: COUNT_INPROGRESS_ISSUES
+                                  - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                                     fetcherConfigs:
-                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                        - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                           fetcherConfig:
                                               workspaceId: YOUR_ZENHUB_WORKSPACE_ID
                                               token: YOUR_ZENHUB_TOKEN
                                     processConfig:
                                         columns:
                                             - In Progress
-                            - guaranteeName: CORRELATION_BRANCHESASSOCIATED_INPROGRESSISSUES
-                              visualizationConfig:
-                                  label: Signature 2
-                              metrics:
-                                  - metricName: COUNT_BRANCHES_ASSOCIATED_TO_INPROGRESS_ISSUES
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                          fetcherConfig:
-                                              workspaceId: YOUR_ZENHUB_WORKSPACE_ID
-                                              token: YOUR_ZENHUB_TOKEN
-                                        - fetcherId: FT_GQL_GITHUB_ISSUES
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        columns:
-                                            - In Progress
-                                  - metricName: COUNT_INPROGRESS_ISSUES
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                          fetcherConfig:
-                                              workspaceId: YOUR_ZENHUB_WORKSPACE_ID
-                                              token: YOUR_ZENHUB_TOKEN
-                                    processConfig:
-                                        columns:
-                                            - In Progress
-                            - guaranteeName: CORRELATION_INREVIEWISSUES_OPENPR
-                              visualizationConfig:
-                                  label: Signature 3
-                              metrics:
-                                  - metricName: COUNT_INREVIEW_ISSUES_WITH_ASSOCIATED_OPEN_PR
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                          fetcherConfig:
-                                              workspaceId: YOUR_ZENHUB_WORKSPACE_ID
-                                              token: YOUR_ZENHUB_TOKEN
-                                        - fetcherId: FT_GQL_GITHUB_ISSUES
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        columns:
-                                            - In Review
-                                        status: OPEN
-                                  - metricName: COUNT_INREVIEW_ISSUES
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                          fetcherConfig:
-                                              workspaceId: YOUR_ZENHUB_WORKSPACE_ID
-                                              token: YOUR_ZENHUB_TOKEN
-                                    processConfig:
-                                        columns:
-                                            - In Review
-                            - guaranteeName: CORRELATION_DONEISSUES_MERGEDPR
-                              visualizationConfig:
-                                  label: Signature 4
-                              metrics:
-                                  - metricName: COUNT_DONE_ISSUES_WITH_ASSOCIATED_CLOSED_PR
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                          fetcherConfig:
-                                              workspaceId: YOUR_ZENHUB_WORKSPACE_ID
-                                              token: YOUR_ZENHUB_TOKEN
-                                        - fetcherId: FT_GQL_GITHUB_ISSUES
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        columns:
-                                            - Closed
-                                            - Done
-                                        status: MERGED
-                                  - metricName: COUNT_DONE_ISSUES
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                          fetcherConfig:
-                                              workspaceId: YOUR_ZENHUB_WORKSPACE_ID
-                                              token: YOUR_ZENHUB_TOKEN
-                                    processConfig:
-                                        columns:
-                                            - Closed
-                                            - Done
-                            - guaranteeName: CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_TEAM
-                              visualizationConfig:
-                                  label: Signature 5
-                              metrics:
-                                  - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_TEAM
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        reviewState: APPROVED
-                                  - metricName: COUNT_PR_MERGED_TEAM
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig: {}
-                            - guaranteeName: NUMBER_INPROGRESSISSUES_HOURLY_UNDER_1
-                              visualizationConfig:
-                                  label: Signature 6
-                              metrics:
-                                  - metricName: COUNT_INPROGRESSISSUES_MEMBER
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                          fetcherConfig:
-                                              workspaceId: YOUR_ZENHUB_WORKSPACE_ID
-                                              token: YOUR_ZENHUB_TOKEN
-                                    processConfig:
-                                        columns:
-                                            - In Progress
-                                        username: member1
-                            - guaranteeName: NUMBER_INPROGRESSISSUES_HOURLY_UNDER_1
-                              visualizationConfig:
-                                  label: Signature 7
-                              metrics:
-                                  - metricName: COUNT_INPROGRESSISSUES_MEMBER
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                          fetcherConfig:
-                                              workspaceId: YOUR_ZENHUB_WORKSPACE_ID
-                                              token: YOUR_ZENHUB_TOKEN
-                                    processConfig:
-                                        columns:
-                                            - In Progress
-                                        username: member2
-                            - guaranteeName: NUMBER_DONEISSUES_WEEKLY_OVER_1
-                              visualizationConfig:
-                                  label: Signature 8
-                              metrics:
-                                  - metricName: COUNT_DONEISSUES_MEMBER
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                          fetcherConfig:
-                                              workspaceId: YOUR_ZENHUB_WORKSPACE_ID
-                                              token: YOUR_ZENHUB_TOKEN
-                                    processConfig:
-                                        columns:
-                                            - Closed
-                                            - Done
-                                        username: member1
-                            - guaranteeName: NUMBER_DONEISSUES_WEEKLY_OVER_1
-                              visualizationConfig:
-                                  label: Signature 9
-                              metrics:
-                                  - metricName: COUNT_DONEISSUES_MEMBER
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                          fetcherConfig:
-                                              workspaceId: YOUR_ZENHUB_WORKSPACE_ID
-                                              token: YOUR_ZENHUB_TOKEN
-                                    processConfig:
-                                        columns:
-                                            - Closed
-                                            - Done
-                                        username: member2
-                            - guaranteeName: CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_MEMBER
-                              visualizationConfig:
-                                  label: Signature 10
-                              metrics:
-                                  - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        reviewState: APPROVED
-                                        username: member1
-                                  - metricName: COUNT_PR_MERGED_MEMBER
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        username: member1
-                            - guaranteeName: CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_MEMBER
-                              visualizationConfig:
-                                  label: Signature 11
-                              metrics:
-                                  - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        reviewState: APPROVED
-                                        username: member2
-                                  - metricName: COUNT_PR_MERGED_MEMBER
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        username: member2
-                            - guaranteeName: NUMBER_APPROVEDMERGEDPULLREQUEST_MEMBER
-                              visualizationConfig:
-                                  label: Signature 12
-                              metrics:
-                                  - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        reviewState: APPROVED
-                                        username: member1
-                            - guaranteeName: NUMBER_APPROVEDMERGEDPULLREQUEST_MEMBER
-                              visualizationConfig:
-                                  label: Signature 13
-                              metrics:
-                                  - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        reviewState: APPROVED
-                                        username: member2
-                            - guaranteeName: CORRELATION_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER_AND_COUNTPR
-                              visualizationConfig:
-                                  label: Signature 14
-                              metrics:
-                                  - metricName: COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        username: member1
-                                  - metricName: COUNT_PR
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        username: member1
-                            - guaranteeName: CORRELATION_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER_AND_COUNTPR
-                              visualizationConfig:
-                                  label: Signature 15
-                              metrics:
-                                  - metricName: COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        username: member2
-                                  - metricName: COUNT_PR
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        username: member2
-                            - guaranteeName: NUMBER_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER
-                              visualizationConfig:
-                                  label: Signature 16
-                              metrics:
-                                  - metricName: COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        username: member1
-                            - guaranteeName: NUMBER_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER
-                              visualizationConfig:
-                                  label: Signature 17
-                              metrics:
-                                  - metricName: COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER
-                                    fetcherConfigs:
-                                        - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                          fetcherConfig:
-                                              owner: universidad-sevilla
-                                              repository: L1-01-project
-                                              token: YOUR_GITHUB_TOKEN
-                                    processConfig:
-                                        username: member2
 
         GuaranteeTemplateBody:
             description: Data to create a guarantee template
@@ -3974,356 +3358,49 @@ components:
                 application/json:
                     schema:
                         $ref: '#/components/schemas/GuaranteeTemplateCreateInput'
-                    examples:
-                        TPa_CORRELATION_INPROGRESSISSUES_NEWBRANCH:
-                            summary: 'TPa - Correlation In Progress Issues with New Branch'
-                            value:
-                                name: CORRELATION_INPROGRESSISSUES_NEWBRANCH
-                                info:
-                                    title: Correlation In Progress Issues with New Branch
-                                    description: 'TPa - When an issue is moved to In Progress, a branch associated with this issue must be created. (by Team, Hourly)'
-                                    example: 'If 4 out of 5 In Progress issues have an associated branch, the value is (4/5)*100 = 80%'
-                                numericExpression: '(COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)'
-                                comparator: null
-                                threshold: null
-                                window: null
-                                metrics:
-                                    - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_BRANCHES
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                                    fetcherConfig: null
-                                                  - fetcherId: FT_GQL_GITHUB_ISSUES
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                                    - metricName: COUNT_INPROGRESS_ISSUES
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_ZENHUB_ISSUES_BY_COLUMN
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                        TPb_CORRELATION_BRANCHESASSOCIATED_INPROGRESSISSUES:
-                            summary: 'TPb - Correlation Branches Associated to In Progress Issues'
-                            value:
-                                name: CORRELATION_BRANCHESASSOCIATED_INPROGRESSISSUES
-                                info:
-                                    title: Correlation Branches Associated to In Progress Issues
-                                    description: 'TPb - Each issue In Progress must have a different branch associated with it. (by Team, Hourly)'
-                                    example: 'If 3 unique branches are linked to 4 In Progress issues, the value is (3/4)*100 = 75%'
-                                numericExpression: '(COUNT_BRANCHES_ASSOCIATED_TO_INPROGRESS_ISSUES/COUNT_INPROGRESS_ISSUES*100)'
-                                comparator: null
-                                threshold: null
-                                window: null
-                                metrics:
-                                    - metricName: COUNT_BRANCHES_ASSOCIATED_TO_INPROGRESS_ISSUES
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_ZENHUB_ISSUES_WITH_DIFFERENT_BRANCHES_BY_COLUMN
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                                    fetcherConfig: null
-                                                  - fetcherId: FT_GQL_GITHUB_ISSUES
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                                    - metricName: COUNT_INPROGRESS_ISSUES
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_ZENHUB_ISSUES_BY_COLUMN
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                        TPc_CORRELATION_INREVIEWISSUES_OPENPR:
-                            summary: 'TPc - Correlation In Review Issues with Open PR'
-                            value:
-                                name: CORRELATION_INREVIEWISSUES_OPENPR
-                                info:
-                                    title: Correlation In Review Issues with Open PR
-                                    description: 'TPc - When an issue is moved to In Review, a Pull Request associated with that issue must be created. (by Team, Hourly)'
-                                    example: 'If 3 out of 4 In Review issues have an associated open PR, the value is (3/4)*100 = 75%'
-                                numericExpression: '(COUNT_INREVIEW_ISSUES_WITH_ASSOCIATED_OPEN_PR/COUNT_INREVIEW_ISSUES*100)'
-                                comparator: null
-                                threshold: null
-                                window: null
-                                metrics:
-                                    - metricName: COUNT_INREVIEW_ISSUES_WITH_ASSOCIATED_OPEN_PR
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_PULL_REQUESTS_BY_STATUS
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                                    fetcherConfig: null
-                                                  - fetcherId: FT_GQL_GITHUB_ISSUES
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                                    - metricName: COUNT_INREVIEW_ISSUES
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_ZENHUB_ISSUES_BY_COLUMN
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                        TPd_CORRELATION_DONEISSUES_MERGEDPR:
-                            summary: 'TPd - Correlation Done Issues with Merged PR'
-                            value:
-                                name: CORRELATION_DONEISSUES_MERGEDPR
-                                info:
-                                    title: Correlation Done Issues with Merged PR
-                                    description: 'TPd - When an issue is moved to Done, the Pull Request associated to the issue must be merged. (by Team, Hourly)'
-                                    example: 'If 3 out of 4 Done issues have an associated merged PR, the value is (3/4)*100 = 75%'
-                                numericExpression: '(COUNT_DONE_ISSUES_WITH_ASSOCIATED_CLOSED_PR/COUNT_DONE_ISSUES*100)'
-                                comparator: null
-                                threshold: null
-                                window: null
-                                metrics:
-                                    - metricName: COUNT_DONE_ISSUES_WITH_ASSOCIATED_CLOSED_PR
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_PULL_REQUESTS_BY_STATUS
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                                    fetcherConfig: null
-                                                  - fetcherId: FT_GQL_GITHUB_ISSUES
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                                    - metricName: COUNT_DONE_ISSUES
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_ZENHUB_ISSUES_BY_COLUMN
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                        TPe_NUMBER_INPROGRESSISSUES_HOURLY_UNDER_1:
-                            summary: 'TPe - Number of In Progress Issues per Member'
-                            value:
-                                name: NUMBER_INPROGRESSISSUES_HOURLY_UNDER_1
-                                info:
-                                    title: Number of In Progress Issues per Member
-                                    description: 'TPe - Each developer should only be working on one issue at a time. (by Member, Hourly)'
-                                    example: 'If a member has 2 issues In Progress, the value is 2'
-                                numericExpression: COUNT_INPROGRESSISSUES_MEMBER
-                                comparator: null
-                                threshold: null
-                                window: null
-                                metrics:
-                                    - metricName: COUNT_INPROGRESSISSUES_MEMBER
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_ZENHUB_ISSUES_BY_COLUMN
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                        TPf_NUMBER_DONEISSUES_WEEKLY_OVER_1:
-                            summary: 'TPf - Number of Done Issues per Member Weekly'
-                            value:
-                                name: NUMBER_DONEISSUES_WEEKLY_OVER_1
-                                info:
-                                    title: Number of Done Issues per Member Weekly
-                                    description: 'TPf - Each developer should be finishing at least one issue per week. (by Member, Weekly)'
-                                    example: 'If a member completed 2 issues this week, the value is 2'
-                                numericExpression: COUNT_DONEISSUES_MEMBER
-                                comparator: null
-                                threshold: null
-                                window: null
-                                metrics:
-                                    - metricName: COUNT_DONEISSUES_MEMBER
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_ZENHUB_ISSUES_BY_COLUMN_FILTERED_BY_UPDATED_AT_DATE_ASSOCIATED_TO_MEMBER
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_ZENHUB_ISSUES
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                        TPg_CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_TEAM:
-                            summary: 'TPg - Correlation Approved Merged PRs vs Total Merged PRs (Team)'
-                            value:
-                                name: CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_TEAM
-                                info:
-                                    title: 'Correlation Approved Merged PRs vs Total Merged PRs (Team)'
-                                    description: 'TPg - Each Pull Request should be approved before merging. (by Team, Weekly)'
-                                    example: 'If 6 out of 8 merged PRs have at least one approved review, the value is (6/8)*100 = 75%'
-                                numericExpression: '(COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_TEAM/COUNT_PR_MERGED_TEAM*100)'
-                                comparator: null
-                                threshold: null
-                                window: null
-                                metrics:
-                                    - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_TEAM
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_GITHUB_MERGED_PR_BY_REVIEW_STATE
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                                    - metricName: COUNT_PR_MERGED_TEAM
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_GITHUB_PR_MERGED
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                        TPh1_CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_MEMBER:
-                            summary: 'TPh.1 - Correlation Approved Merged PRs vs Total Merged PRs (Member)'
-                            value:
-                                name: CORRELATION_APPROVEDMERGEDPULLREQUEST_TOTALMERGEDPULLREQUEST_MEMBER
-                                info:
-                                    title: 'Correlation Approved Merged PRs vs Total Merged PRs (Member)'
-                                    description: 'TPh.1 - Each developer should only merge a Pull Request if it is approved. (by Member, Weekly)'
-                                    example: 'If a member merged 4 PRs and 3 had approved reviews, the value is (3/4)*100 = 75%'
-                                numericExpression: '(COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER/COUNT_PR_MERGED_MEMBER*100)'
-                                comparator: null
-                                threshold: null
-                                window: null
-                                metrics:
-                                    - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_GITHUB_MERGED_PR_BY_REVIEW_STATE
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                                    - metricName: COUNT_PR_MERGED_MEMBER
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_GITHUB_PR_MERGED
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                        TPh2_NUMBER_APPROVEDMERGEDPULLREQUEST_MEMBER:
-                            summary: 'TPh.2 - Number of Approved Merged PRs per Member'
-                            value:
-                                name: NUMBER_APPROVEDMERGEDPULLREQUEST_MEMBER
-                                info:
-                                    title: Number of Approved Merged PRs per Member
-                                    description: 'TPh.2 - Each developer should only merge a Pull Request if it is approved. (by Member, Weekly)'
-                                    example: 'If a member merged 3 PRs and 2 had approved reviews, the value is 2'
-                                numericExpression: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER
-                                comparator: null
-                                threshold: null
-                                window: null
-                                metrics:
-                                    - metricName: COUNT_MERGED_PR_WITH_POSITIVE_REVIEWS_MEMBER
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_GITHUB_MERGED_PR_BY_REVIEW_STATE
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                        TPi1_CORRELATION_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER_AND_COUNTPR:
-                            summary: 'TPi.1 - Correlation PRs Commented/Approved by Member vs Total PRs from Others'
-                            value:
-                                name: CORRELATION_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER_AND_COUNTPR
-                                info:
-                                    title: 'Correlation PRs Commented/Approved by Member vs Total PRs from Others'
-                                    description: "TPi.1 - Each developer should add comments or approve several other teammates' open Pull Requests each week. (by Member, Weekly)"
-                                    example: 'If there are 10 PRs from others and the member commented on 3, the value is (3/10)*100 = 30%'
-                                numericExpression: '(COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER/COUNT_PR*100)'
-                                comparator: null
-                                threshold: null
-                                window: null
-                                metrics:
-                                    - metricName: COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_GITHUB_PRS_WITH_COMMENT_OR_REVIEW_BY_MEMBER
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                                    - metricName: COUNT_PR
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_GITHUB_PRS_FROM_OTHERS
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
-                        TPi2_NUMBER_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER:
-                            summary: 'TPi.2 - Number of PRs Commented/Approved by Member'
-                            value:
-                                name: NUMBER_COUNTPRSWITHATLEASTONECOMMENTORONEREVIEWCOMMENTBYMEMBER
-                                info:
-                                    title: Number of PRs Commented/Approved by Member
-                                    description: "TPi.2 - Each developer should add comments or approve several other teammates' open Pull Requests each week. (by Member, Weekly)"
-                                    example: 'If a member commented or approved 3 PRs from others, the value is 3'
-                                numericExpression: COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER
-                                comparator: null
-                                threshold: null
-                                window: null
-                                metrics:
-                                    - metricName: COUNT_PRS_WITH_AT_LEAST_ONE_COMMENT_OR_ONE_REVIEW_COMMENT_BY_MEMBER
-                                      metricConfig:
-                                          event:
-                                              eventId: EV_GITHUB_PRS_WITH_COMMENT_OR_REVIEW_BY_MEMBER
-                                              fetcherConfigs:
-                                                  - fetcherId: FT_GQL_GITHUB_PULL_REQUESTS
-                                                    fetcherConfig: null
-                                              processConfig: null
-                                          aggregation:
-                                              aggregatorType: count
-                                              aggregatorConfig: {}
+                    example:
+                        name: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
+                        info:
+                            title: Percentage of In Progress Issues with Branches by Team
+                            description: 'When an issue is moved to In Progress, a branch associated to this issue must be created.'
+                            example: 'If, of the 4 In Progress issues (#1, #2, #3 and #4), 3 have an associated branch (#1, #2 and #3), the value is (3/4)*100 = 75%'
+                        numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
+                        comparator: null
+                        threshold: null
+                        window: null
+                        metrics:
+                            - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
+                              info:
+                                  title: Count of In Progress Issues with Branches
+                                  description: 'Number of issues in In Progress that have at least one associated branch.'
+                                  example: 'If columns is ["In Progress"], from #1, #2 and #3 (In Progress, with branch), #4 (In Progress, no branch) and #5 (Done, with branch) the event returns #1, #2 and #3, so the value is 3'
+                              metricConfig:
+                                  event:
+                                      eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
+                                      fetcherConfigs:
+                                          - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
+                                            fetcherConfig: null
+                                          - fetcherId: FT_SNAP_GQL_GITHUB_ISSUES
+                                            fetcherConfig: null
+                                      processConfig: null
+                                  aggregation:
+                                      aggregatorType: count
+                                      aggregatorConfig: {}
+                            - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
+                              info:
+                                  title: Count of In Progress Issues
+                                  description: 'Number of issues in In Progress.'
+                                  example: 'If columns is ["In Progress"], from #1 and #2 (In Progress, alice), #3 and #4 (In Progress, bob) and #5 (Done, alice) the event returns #1, #2, #3 and #4, so the value is 4'
+                              metricConfig:
+                                  event:
+                                      eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
+                                      fetcherConfigs:
+                                          - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
+                                            fetcherConfig: null
+                                      processConfig: null
+                                  aggregation:
+                                      aggregatorType: count
+                                      aggregatorConfig: {}
 
         GuaranteeTemplateUpdateBody:
             description: Data to update a guarantee template
@@ -4333,32 +3410,40 @@ components:
                     schema:
                         $ref: '#/components/schemas/GuaranteeTemplateUpdateInput'
                     example:
-                        name: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                        name: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                         info:
                             title: Updated Title
                             description: Updated description.
                             example: Updated example.
-                        numericExpression: '(COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)'
+                        numericExpression: '(MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)'
                         metrics:
-                            - metricName: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                            - metricName: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
+                              info:
+                                  title: Count of In Progress Issues with Branches
+                                  description: 'Number of issues in In Progress that have at least one associated branch.'
+                                  example: 'If columns is ["In Progress"], from #1, #2 and #3 (In Progress, with branch), #4 (In Progress, no branch) and #5 (Done, with branch) the event returns #1, #2 and #3, so the value is 3'
                               metricConfig:
                                   event:
-                                      eventId: EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_BRANCHES
+                                      eventId: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
                                       fetcherConfigs:
-                                          - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                          - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                             fetcherConfig: null
-                                          - fetcherId: FT_GQL_GITHUB_ISSUES
+                                          - fetcherId: FT_SNAP_GQL_GITHUB_ISSUES
                                             fetcherConfig: null
                                       processConfig: null
                                   aggregation:
                                       aggregatorType: count
                                       aggregatorConfig: {}
-                            - metricName: COUNT_INPROGRESS_ISSUES
+                            - metricName: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
+                              info:
+                                  title: Count of In Progress Issues
+                                  description: 'Number of issues in In Progress.'
+                                  example: 'If columns is ["In Progress"], from #1 and #2 (In Progress, alice), #3 and #4 (In Progress, bob) and #5 (Done, alice) the event returns #1, #2, #3 and #4, so the value is 4'
                               metricConfig:
                                   event:
-                                      eventId: EV_ZENHUB_ISSUES_BY_COLUMN
+                                      eventId: EV_SNAP_GQL_ZENHUB_ISSUES_BY_COLUMN_CREATED_AFTER_DATE_ASSIGNED_TO_MEMBER
                                       fetcherConfigs:
-                                          - fetcherId: FT_GQL_ZENHUB_ISSUES
+                                          - fetcherId: FT_SNAP_GQL_ZENHUB_ISSUES
                                             fetcherConfig: null
                                       processConfig: null
                                   aggregation:
@@ -4615,12 +3700,12 @@ components:
                         $ref: '#/components/schemas/ErrorResponse'
                     example:
                         success: false
-                        message: "Guarantee template 'CORRELATION_INPROGRESSISSUES_NEWBRANCH' already exists"
+                        message: "Guarantee template 'GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN' already exists"
                         httpStatus: 409
                         appCode: DUPLICATE_KEY
                         data: null
                         error:
-                            message: "Guarantee template 'CORRELATION_INPROGRESSISSUES_NEWBRANCH' already exists"
+                            message: "Guarantee template 'GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN' already exists"
                             details: null
         ElementNotFound:
             description: The element was not found in the organization
@@ -5454,10 +4539,10 @@ components:
             properties:
                 guaranteeTemplateName:
                     type: string
-                    description: Name of the referenced GuaranteeTemplate (3-100 characters)
+                    description: Name of the referenced GuaranteeTemplate (3-300 characters)
                     minLength: 3
-                    maxLength: 100
-                    example: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                    maxLength: 300
+                    example: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                 comparator:
                     type: string
                     description: Comparison operator for the guarantee condition
@@ -5585,8 +4670,8 @@ components:
                     description: Unique template name. Only letters, numbers, hyphens and underscores.
                     pattern: '^[A-Za-z0-9_-]+$'
                     minLength: 3
-                    maxLength: 100
-                    example: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                    maxLength: 300
+                    example: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                 info:
                     type: object
                     description: Human-readable information about the guarantee
@@ -5596,20 +4681,20 @@ components:
                         title:
                             type: string
                             description: Guarantee title (3-200 characters)
-                            example: Correlation In Progress Issues with New Branch
+                            example: 'Percentage of In Progress Issues with Branches by Team'
                         description:
                             type: string
                             description: Guarantee description (max 500 characters)
-                            example: 'TPa - When an issue is moved to In Progress, a branch associated with this issue must be created. (by Team, Hourly)'
+                            example: 'When an issue is moved to In Progress, a branch associated to this issue must be created.'
                         example:
                             type: string
                             description: Usage example (max 500 characters)
-                            example: 'If 4 out of 5 In Progress issues have an associated branch, the value is (4/5)*100 = 80%'
+                            example: 'If, of the 4 In Progress issues (#1, #2, #3 and #4), 3 have an associated branch (#1, #2 and #3), the value is (3/4)*100 = 75%'
                 numericExpression:
                     type: string
                     description: Mathematical expression referencing metric names. No spaces allowed. Operators allowed are +-/*().
                     maxLength: 500
-                    example: (COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)
+                    example: (MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)
                 comparator:
                     type: string
                     nullable: true
@@ -5635,19 +4720,42 @@ components:
                     items:
                         $ref: '#/components/schemas/MetricEntry'
 
+        Info:
+            type: object
+            description: Human-readable information about a guarantee template or a metric
+            required:
+                - title
+                - description
+                - example
+            properties:
+                title:
+                    type: string
+                    minLength: 3
+                    maxLength: 200
+                    example: 'Count of In Progress Issues with Branches'
+                description:
+                    type: string
+                    maxLength: 500
+                    example: 'Number of issues in In Progress that have at least one associated branch.'
+                example:
+                    type: string
+                    maxLength: 500
+                    example: 'If columns is ["In Progress"], from #1, #2 and #3 (In Progress, with branch), #4 (In Progress, no branch) and #5 (Done, with branch) the event returns #1, #2 and #3, so the value is 3'
+
         MetricEntry:
             type: object
             description: A metric definition within a guarantee template
             required:
                 - metricName
+                - info
                 - metricConfig
             properties:
                 metricName:
                     type: string
-                    description: Name of the metric (3-100 characters)
-                    minLength: 3
-                    maxLength: 100
-                    example: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                    description: Identifier of the metric, referenced from the numericExpression. Unique within the guarantee template.
+                    example: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
+                info:
+                    $ref: '#/components/schemas/Info'
                 metricConfig:
                     type: object
                     required:
@@ -5663,7 +4771,7 @@ components:
                                 eventId:
                                     type: string
                                     description: Event ID registered in the computer
-                                    example: EV_ZENHUB_ISSUES_BY_COLUMN_WITH_ASSOCIATED_BRANCHES
+                                    example: EV_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_BY_COLUMN
                                 fetcherConfigs:
                                     type: array
                                     minItems: 1
@@ -5675,7 +4783,7 @@ components:
                                             fetcherId:
                                                 type: string
                                                 description: Fetcher ID registered in the fetcher
-                                                example: FT_GQL_ZENHUB_ISSUES
+                                                example: FT_SNAP_GQL_ZENHUB_ISSUES
                                             fetcherConfig:
                                                 type: object
                                                 nullable: true
@@ -5720,8 +4828,8 @@ components:
                     type: string
                     pattern: '^[A-Za-z0-9_-]+$'
                     minLength: 3
-                    maxLength: 100
-                    example: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                    maxLength: 300
+                    example: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                 info:
                     type: object
                     required:
@@ -5733,19 +4841,19 @@ components:
                             type: string
                             minLength: 3
                             maxLength: 200
-                            example: Correlation In Progress Issues with New Branch
+                            example: 'Percentage of In Progress Issues with Branches by Team'
                         description:
                             type: string
                             maxLength: 500
-                            example: 'TPa - When an issue is moved to In Progress, a branch associated with this issue must be created. (by Team, Hourly)'
+                            example: 'When an issue is moved to In Progress, a branch associated to this issue must be created.'
                         example:
                             type: string
                             maxLength: 500
-                            example: 'If 4 out of 5 In Progress issues have an associated branch, the value is (4/5)*100 = 80%'
+                            example: 'If, of the 4 In Progress issues (#1, #2, #3 and #4), 3 have an associated branch (#1, #2 and #3), the value is (3/4)*100 = 75%'
                 numericExpression:
                     type: string
                     maxLength: 500
-                    example: (COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)
+                    example: (MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)
                 comparator:
                     type: string
                     nullable: true
@@ -5777,8 +4885,8 @@ components:
             properties:
                 metricName:
                     type: string
-                    description: Name of the metric (must match a metric in the guarantee template)
-                    example: COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES
+                    description: Identifier of the metric (must match a metric in the guarantee template)
+                    example: MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN
                 fetcherConfigs:
                     type: array
                     minItems: 1
@@ -5790,7 +4898,7 @@ components:
                         properties:
                             fetcherId:
                                 type: string
-                                example: FT_GQL_ZENHUB_ISSUES
+                                example: FT_SNAP_GQL_ZENHUB_ISSUES
                             fetcherConfig:
                                 type: object
                                 description: Full fetcher configuration (credentials, repository, etc.)
@@ -6102,7 +5210,7 @@ components:
                     example: COMPLETED
                 numericExpression:
                     type: string
-                    example: COUNT_DONEISSUES_MEMBER
+                    example: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                 comparator:
                     type: string
                     enum: ['<', '>', '<=', '>=', '==', '!=']
@@ -6190,7 +5298,7 @@ components:
             properties:
                 metricName:
                     type: string
-                    example: COUNT_DONEISSUES_MEMBER
+                    example: MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_CLOSED_DONE_COLUMN_ASSIGNED_TO_MEMBER
                 status:
                     type: string
                     enum: [PENDING, COMPUTED, UNAVAILABLE, FAILED]
@@ -6218,7 +5326,7 @@ components:
                             properties:
                                 eventId:
                                     type: string
-                                    example: EV_ZENHUB_ISSUES_BY_COLUMN_FILTERED_BY_UPDATED_AT_DATE_ASSOCIATED_TO_MEMBER
+                                    example: EV_SNAP_GQL_ZENHUB_ISSUES_UPDATED_IN_PERIOD_BY_COLUMN_ASSIGNED_TO_MEMBER
                                 fetcherConfigs:
                                     type: array
                                     items:
@@ -6226,7 +5334,7 @@ components:
                                         properties:
                                             fetcherId:
                                                 type: string
-                                                example: FT_GQL_ZENHUB_ISSUES
+                                                example: FT_SNAP_GQL_ZENHUB_ISSUES
                                             fetcherConfig:
                                                 type: object
                                                 nullable: true
@@ -6342,7 +5450,7 @@ components:
             properties:
                 fetcherId:
                     type: string
-                    example: FT_GQL_ZENHUB_ISSUES
+                    example: FT_SNAP_GQL_ZENHUB_ISSUES
                 fetcherConfig:
                     type: object
                     additionalProperties: true
@@ -6406,7 +5514,7 @@ components:
             properties:
                 fetcherId:
                     type: string
-                    example: FT_GQL_ZENHUB_ISSUES
+                    example: FT_SNAP_GQL_ZENHUB_ISSUES
                 fetcherConfig:
                     type: object
                     additionalProperties: true
@@ -6643,7 +5751,7 @@ components:
                         name:
                             type: string
                             description: Guarantee template name
-                            example: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                            example: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                         info:
                             type: object
                             description: Human-readable information copied from the guarantee template
@@ -6651,17 +5759,17 @@ components:
                             properties:
                                 title:
                                     type: string
-                                    example: Correlation In Progress Issues with New Branch
+                                    example: 'Percentage of In Progress Issues with Branches by Team'
                                 description:
                                     type: string
-                                    example: When an issue moves to In Progress, an associated branch must be created.
+                                    example: 'When an issue is moved to In Progress, a branch associated to this issue must be created.'
                                 example:
                                     type: string
-                                    example: If 4 of 5 issues have a branch, the result is 80%.
+                                    example: 'If, of the 4 In Progress issues (#1, #2, #3 and #4), 3 have an associated branch (#1, #2 and #3), the value is (3/4)*100 = 75%'
                         numericExpression:
                             type: string
                             description: Numeric expression from the guarantee template
-                            example: (COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)
+                            example: (MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)
                         comparator:
                             type: string
                             enum: ['<', '>', '<=', '>=', '==', '!=']
@@ -6759,8 +5867,8 @@ components:
                                 type: string
                                 description: Name of an existing guarantee template
                                 minLength: 3
-                                maxLength: 100
-                                example: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                                maxLength: 300
+                                example: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                             visualizationConfig:
                                 $ref: '#/components/schemas/SignatureVisualizationConfig'
                             metrics:
@@ -6785,8 +5893,8 @@ components:
                     type: string
                     pattern: '^[A-Za-z0-9_-]+$'
                     minLength: 3
-                    maxLength: 100
-                    example: CORRELATION_INPROGRESSISSUES_NEWBRANCH
+                    maxLength: 300
+                    example: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
                 info:
                     type: object
                     required:
@@ -6810,7 +5918,7 @@ components:
                 numericExpression:
                     type: string
                     maxLength: 500
-                    example: (COUNT_INPROGRESS_ISSUES_WITH_ASSOCIATED_BRANCHES/COUNT_INPROGRESS_ISSUES*100)
+                    example: (MT_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN/MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN*100)
                 metrics:
                     type: array
                     minItems: 1

@@ -1,5 +1,6 @@
 import { Schema } from 'mongoose';
 import { MetricStatus } from '../../types/metric.types.js';
+import { infoSchema } from './info.schema.js';
 
 const fetchResultSchema = new Schema(
     {
@@ -39,6 +40,7 @@ const metricConfigSchema = new Schema(
 export const metricDefinitionSchema = new Schema(
     {
         metricName: { type: String, required: true },
+        info: { type: infoSchema, required: true },
         metricConfig: { type: metricConfigSchema, required: true },
     },
     { _id: false },
