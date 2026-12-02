@@ -9,6 +9,7 @@ export const getAgreementTemplateById = async (req: Request, res: Response, next
         const agreementTemplate = await agreementTemplateService.getAgreementTemplateById(
             new Types.ObjectId(req.params.orgId),
             new Types.ObjectId(req.params.agreementTemplateId),
+            req.query.expand === 'true',
         );
         return sendSuccess(res, { data: agreementTemplate });
     } catch (err) {

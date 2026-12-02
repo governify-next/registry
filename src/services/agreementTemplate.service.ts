@@ -2,24 +2,58 @@ import { Types } from 'mongoose';
 import * as agreementTemplateRepository from '../repositories/agreementTemplate.repository.js';
 import * as guaranteeTemplateService from '../services/guaranteeTemplate.service.js';
 import * as guaranteeService from '../services/guarantee.service.js';
+import * as fetcherIntegration from '../integrations/fetcher.integration.js';
+import * as computerIntegration from '../integrations/computer.integration.js';
+import { toGuarantee, toGuaranteeWithConfigs } from '../mappers/guarantee.mapper.js';
 import { IAgreementTemplate } from '../models/agreementTemplate.model.js';
 import {
     IAgreementTemplateGuaranteeInput,
     IAgreementTemplatePayload,
 } from '../types/agreementTemplate.types.js';
 
-const assembleAgreementTemplate = async (agreementTemplate: IAgreementTemplate) => {
-    const guarantees = await guaranteeService.getGuaranteesByAgreementTemplateId(
-        agreementTemplate._id,
-    );
-
-    const mappedGuarantees = await Promise.all(
-        guarantees.map((g) => guaranteeService.assembleGuarantee(g)),
-    );
+const assembleTemplateWithGuarantees = async (agreementTemplate: IAgreementTemplate) => {
+    const guaranteesWithTemplates =
+        await guaranteeService.getGuaranteesWithTemplatesByAgreementTemplateId(
+            agreementTemplate._id,
+        );
 
     return {
         ...agreementTemplate.toObject(),
-        guarantees: mappedGuarantees,
+        guarantees: guaranteesWithTemplates.map(({ guarantee, guaranteeTemplate }) =>
+            toGuarantee(guarantee, guaranteeTemplate),
+        ),
+    };
+};
+
+const assembleTemplateWithGuaranteesAndConfigs = async (agreementTemplate: IAgreementTemplate) => {
+    const guaranteesWithTemplates =
+        await guaranteeService.getGuaranteesWithTemplatesByAgreementTemplateId(
+            agreementTemplate._id,
+        );
+
+    const metricEvents = guaranteesWithTemplates.flatMap(({ guaranteeTemplate }) =>
+        guaranteeTemplate.metrics.map((metric) => metric.metricConfig.event),
+    );
+    const eventIds = [...new Set(metricEvents.map((metricEvent) => metricEvent.eventId))];
+    const fetcherIds = [
+        ...new Set(
+            metricEvents.flatMap((metricEvent) =>
+                metricEvent.fetcherConfigs.map((fetcherConfig) => fetcherConfig.fetcherId),
+            ),
+        ),
+    ];
+    const [events, fetchers] = await Promise.all([
+        Promise.all(eventIds.map((eventId) => computerIntegration.getEventById(eventId))),
+        Promise.all(fetcherIds.map((fetcherId) => fetcherIntegration.getFetcherById(fetcherId))),
+    ]);
+    const eventsById = new Map(events.map((event) => [event.id, event]));
+    const fetchersById = new Map(fetchers.map((fetcher) => [fetcher.id, fetcher]));
+
+    return {
+        ...agreementTemplate.toObject(),
+        guarantees: guaranteesWithTemplates.map(({ guarantee, guaranteeTemplate }) =>
+            toGuaranteeWithConfigs(guarantee, guaranteeTemplate, eventsById, fetchersById),
+        ),
     };
 };
 
@@ -39,7 +73,7 @@ export const createAgreementTemplateByOrganization = async (
     // 3. Create the associated guarantees
     await buildAndSaveGuarantees(newTemplate._id, guarantees);
 
-    return await assembleAgreementTemplate(newTemplate);
+    return await assembleTemplateWithGuarantees(newTemplate);
 };
 
 export const buildAndSaveGuarantees = async (
@@ -88,10 +122,13 @@ export const getCleanAgreementTemplateById = async (
 export const getAgreementTemplateById = async (
     orgId: Types.ObjectId,
     agreementTemplateId: Types.ObjectId,
+    expand = false,
 ) => {
     const template = await getCleanAgreementTemplateById(orgId, agreementTemplateId);
 
-    return await assembleAgreementTemplate(template!);
+    return expand
+        ? await assembleTemplateWithGuaranteesAndConfigs(template!)
+        : await assembleTemplateWithGuarantees(template!);
 };
 
 export const getCleanAgreementTemplateByOrganization = async (
@@ -114,7 +151,7 @@ export const getAgreementTemplatesByOrganization = async (
         ? await agreementTemplateRepository.getAgreementTemplatesByOrganizationOrPublic(orgId)
         : await agreementTemplateRepository.getAgreementTemplatesByOrganization(orgId);
 
-    return await Promise.all(templates.map((t) => assembleAgreementTemplate(t)));
+    return await Promise.all(templates.map((t) => assembleTemplateWithGuarantees(t)));
 };
 
 // TODO: unified both functions with a control attribute
@@ -145,7 +182,7 @@ export const updateAgreementTemplateByOrganization = async (
     await buildAndSaveGuarantees(updatedTemplate!._id, guarantees);
 
     // 4. Return the built response
-    return await assembleAgreementTemplate(updatedTemplate!);
+    return await assembleTemplateWithGuarantees(updatedTemplate!);
 };
 
 export const deleteAgreementTemplateByOrganization = async (
@@ -165,7 +202,7 @@ export const deleteAgreementTemplateByOrganization = async (
 
 export const getPublicAgreementTemplates = async () => {
     const templates = await agreementTemplateRepository.getPublicAgreementTemplates();
-    return await Promise.all(templates.map((t) => assembleAgreementTemplate(t)));
+    return await Promise.all(templates.map((t) => assembleTemplateWithGuarantees(t)));
 };
 
 export const resolveAgreementTemplateById = async (templateId: Types.ObjectId) => {

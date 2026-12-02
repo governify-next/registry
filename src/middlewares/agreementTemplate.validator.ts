@@ -246,6 +246,7 @@ export const validateGetAgreementTemplate = [
     param('agreementTemplateId')
         .isMongoId()
         .withMessage('agreementTemplateId must be a valid MongoDB ObjectId'),
+    query('expand').optional().isIn(['true', 'false']).withMessage('expand must be true or false'),
     collectValidationErrors,
     existingAgreementTemplateById,
     canReadAgreementTemplate,

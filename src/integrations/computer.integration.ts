@@ -5,6 +5,7 @@ import { ExternalServiceError } from '../utils/customErrors.js';
 import { getServiceHeaders } from '../utils/serviceAuthentication.js';
 import { ITemporalContext } from '../types/temporal.types.js';
 import { IMetric } from '../types/metric.types.js';
+import { IEventDefinition } from '../types/event.types.js';
 
 const COMPUTER_SERVICE_URL = bootEnv.COMPUTER_SERVICE_URL;
 
@@ -36,6 +37,20 @@ export const validateEventExists = async (eventId: string): Promise<string | nul
     if (result.success) return null;
 
     return result.error?.message;
+};
+
+export const getEventById = async (eventId: string) => {
+    const response = await fetch(`${COMPUTER_SERVICE_URL}/api/v1/events/${eventId}`, {
+        method: 'GET',
+        headers: getServiceHeaders(),
+    });
+    const result = await response.json();
+
+    if (!result.success) {
+        throw new Error(result.error?.message || `Computer failed to get event '${eventId}'`);
+    }
+
+    return result.data as IEventDefinition;
 };
 
 export const validateEventConfig = async (

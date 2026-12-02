@@ -506,6 +506,17 @@ paths:
             description: |
                 Returns the agreement template identified by its id within the organization
                 that owns it, assembled with its associated guarantees array.
+                When `expand=true`, each guarantee also includes the `info` and `numericExpression`
+                of its guarantee template and its metrics, each with its event and fetchers.
+            parameters:
+                - in: query
+                  name: expand
+                  required: false
+                  schema:
+                      type: string
+                      enum: ['true', 'false']
+                      default: 'false'
+                  description: If `true`, returns the guarantees with their metrics, events and fetchers.
             responses:
                 '200':
                     description: Agreement template found
@@ -517,7 +528,9 @@ paths:
                                     - type: object
                                       properties:
                                           data:
-                                              $ref: '#/components/schemas/AgreementTemplate'
+                                              oneOf:
+                                                  - $ref: '#/components/schemas/AgreementTemplate'
+                                                  - $ref: '#/components/schemas/ExpandedAgreementTemplate'
                 '400':
                     $ref: '#/components/responses/ValidationError'
                 '401':
@@ -4603,6 +4616,120 @@ components:
                 evolutiveWindow:
                     $ref: '#/components/schemas/EvolutiveWindow'
 
+        ExpandedAgreementTemplate:
+            description: Agreement template returned with `expand=true`.
+            allOf:
+                - $ref: '#/components/schemas/AgreementTemplate'
+                - type: object
+                  properties:
+                      guarantees:
+                          type: array
+                          items:
+                              $ref: '#/components/schemas/ExpandedGuaranteeEntry'
+
+        ExpandedGuaranteeEntry:
+            description: Guarantee entry with its guarantee template data and the metrics to configure.
+            allOf:
+                - $ref: '#/components/schemas/IGuaranteeEntry'
+                - type: object
+                  required:
+                      - info
+                      - numericExpression
+                      - metrics
+                  properties:
+                      info:
+                          $ref: '#/components/schemas/Info'
+                      numericExpression:
+                          type: string
+                          example: MT_COUNT_SNAP_GQL_GITHUB_ISSUES_IN_PROGRESS_COLUMN_ASSIGNED_TO_MEMBERS_TASK_TYPE
+                      metrics:
+                          type: array
+                          items:
+                              $ref: '#/components/schemas/ExpandedMetricEntry'
+
+        ExpandedMetricEntry:
+            type: object
+            description: |
+                Metric of a guarantee template with its event and fetchers. `processConfig` and
+                `fetcherConfig` are the JSON Schemas (draft 2020-12) of the configuration to fill in.
+            required:
+                - metricName
+                - info
+                - event
+            properties:
+                metricName:
+                    type: string
+                    example: MT_COUNT_SNAP_GQL_GITHUB_ISSUES_IN_PROGRESS_COLUMN_ASSIGNED_TO_MEMBERS_TASK_TYPE
+                info:
+                    $ref: '#/components/schemas/Info'
+                event:
+                    type: object
+                    required:
+                        - eventId
+                        - info
+                        - fetcherConfigs
+                        - processConfig
+                    properties:
+                        eventId:
+                            type: string
+                            example: EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE
+                        info:
+                            $ref: '#/components/schemas/Info'
+                        fetcherConfigs:
+                            type: array
+                            items:
+                                type: object
+                                required:
+                                    - fetcherId
+                                    - info
+                                    - fetcherConfig
+                                properties:
+                                    fetcherId:
+                                        type: string
+                                        example: FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS
+                                    info:
+                                        $ref: '#/components/schemas/Info'
+                                    fetcherConfig:
+                                        type: object
+                                        description: JSON Schema of the fetcher configuration.
+                                        additionalProperties: true
+                                        example:
+                                            $schema: https://json-schema.org/draft/2020-12/schema
+                                            type: object
+                                            properties:
+                                                projectIds:
+                                                    type: array
+                                                    items:
+                                                        type: string
+                                                installationId:
+                                                    type: integer
+                                                    exclusiveMinimum: 0
+                                            required: [projectIds, installationId]
+                        processConfig:
+                            type: object
+                            description: JSON Schema of the event process configuration.
+                            additionalProperties: true
+                            example:
+                                $schema: https://json-schema.org/draft/2020-12/schema
+                                type: object
+                                properties:
+                                    columns:
+                                        type: array
+                                        minItems: 1
+                                        items:
+                                            type: string
+                                            minLength: 1
+                                    usernames:
+                                        type: array
+                                        minItems: 1
+                                        items:
+                                            type: string
+                                            minLength: 1
+                                    type:
+                                        type: string
+                                        minLength: 1
+                                required: [columns]
+
         EvolutiveWindow:
             type: object
             nullable: true
@@ -4768,7 +4895,7 @@ components:
 
         Info:
             type: object
-            description: Human-readable information about a guarantee template or a metric
+            description: Human-readable information about a guarantee template, a metric, an event or a fetcher
             required:
                 - title
                 - description

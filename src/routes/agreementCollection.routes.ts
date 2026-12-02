@@ -100,7 +100,7 @@ agreementCollectionRoutes.get(
 
 agreementCollectionRoutes.post(
     '/organizations/:orgName/scopes/:scopeId/agreementCollections',
-    checkServiceAuthentication,
+    anyOf(checkUserAuthentication, checkServiceAuthentication),
     existingScope,
     validateCreateAgreementCollection,
     agreementCollectionController.createAgreementCollectionByScope,
