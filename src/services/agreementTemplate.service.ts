@@ -78,14 +78,18 @@ export const buildAndSaveGuarantees = async (
     await guaranteeService.createGuarantees(configToSave);
 };
 
-export const getAgreementTemplateByOrganization = async (
+export const getCleanAgreementTemplateById = async (
     orgId: Types.ObjectId,
-    agreementTemplateName: string,
+    agreementTemplateId: Types.ObjectId,
 ) => {
-    const template = await agreementTemplateRepository.getAgreementTemplateByOrganization(
-        orgId,
-        agreementTemplateName,
-    );
+    return await agreementTemplateRepository.getAgreementTemplateById(orgId, agreementTemplateId);
+};
+
+export const getAgreementTemplateById = async (
+    orgId: Types.ObjectId,
+    agreementTemplateId: Types.ObjectId,
+) => {
+    const template = await getCleanAgreementTemplateById(orgId, agreementTemplateId);
 
     return await assembleAgreementTemplate(template!);
 };

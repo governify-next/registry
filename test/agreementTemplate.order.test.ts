@@ -44,7 +44,7 @@ describe('agreement template guarantee order', () => {
         const expected = input.guarantees.map((g) => g.guaranteeTemplateName);
         const responses = [
             template,
-            await templates.getAgreementTemplateByOrganization(orgId, input.name),
+            await templates.getAgreementTemplateById(orgId, template._id),
             ...(await templates.getAgreementTemplatesByOrganization(orgId)),
             ...(await templates.getPublicAgreementTemplates()),
         ];

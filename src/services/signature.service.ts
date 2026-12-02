@@ -138,6 +138,7 @@ export const assembleBySignature = async (
     return {
         versionNumber: agreementVersion.versionNumber,
         contract: {
+            agreementTemplateId: agreementTemplate!._id,
             agreementTemplateName: agreementTemplate!.name,
             validity: agreementVersion.contract.validity,
             signatures: assembledSignatures,

@@ -492,18 +492,20 @@ paths:
                 '500':
                     $ref: '#/components/responses/InternalError'
 
-    /api/v1/organizations/{orgName}/agreementTemplates/{agreementTemplateName}:
+    /api/v1/organizations/{orgId}/agreementTemplates/{agreementTemplateId}:
         parameters:
-            - $ref: '#/components/parameters/orgName'
-            - $ref: '#/components/parameters/agreementTemplateName'
+            - $ref: '#/components/parameters/orgId'
+            - $ref: '#/components/parameters/agreementTemplateId'
         get:
             tags:
                 - AgreementTemplates
-            summary: Get an agreement template by name
-            operationId: getAgreementTemplateByOrganization
+            summary: Get an agreement template by id
+            operationId: getAgreementTemplateById
+            security:
+                - BearerAuth: []
             description: |
-                Returns a specific agreement template identified by its name within the
-                organization, assembled with its associated guarantees array.
+                Returns the agreement template identified by its id within the organization
+                that owns it, assembled with its associated guarantees array.
             responses:
                 '200':
                     description: Agreement template found
@@ -516,10 +518,21 @@ paths:
                                       properties:
                                           data:
                                               $ref: '#/components/schemas/AgreementTemplate'
+                '400':
+                    $ref: '#/components/responses/ValidationError'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+                '403':
+                    $ref: '#/components/responses/Forbidden'
                 '404':
                     $ref: '#/components/responses/AgreementTemplateNotFound'
                 '500':
                     $ref: '#/components/responses/InternalError'
+
+    /api/v1/organizations/{orgName}/agreementTemplates/{agreementTemplateName}:
+        parameters:
+            - $ref: '#/components/parameters/orgName'
+            - $ref: '#/components/parameters/agreementTemplateName'
         put:
             tags:
                 - AgreementTemplates
@@ -1270,6 +1283,7 @@ paths:
                                 data:
                                     - versionNumber: 1
                                       contract:
+                                          agreementTemplateId: 69cbd30332c8b7152e9aa73a
                                           agreementTemplateName: tpa-US-PSG2-2526
                                           validity:
                                               timezone: America/Los_Angeles
@@ -1458,6 +1472,7 @@ paths:
                                 data:
                                     versionNumber: 1
                                     contract:
+                                        agreementTemplateId: 69cbd30332c8b7152e9aa73a
                                         agreementTemplateName: tpa-US-PSG2-2526
                                         validity:
                                             timezone: America/Los_Angeles
@@ -1723,6 +1738,7 @@ paths:
                                     agreementVersion:
                                         versionNumber: 1
                                         contract:
+                                            agreementTemplateId: 69cbd30332c8b7152e9aa73a
                                             agreementTemplateName: tpa-US-PSG2-2526
                                             signatures:
                                                 - signatureId: 69cbea571d5009a043619276
@@ -3068,6 +3084,24 @@ components:
             schema:
                 type: string
             example: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
+        orgId:
+            name: orgId
+            in: path
+            required: true
+            description: Id of the organization
+            schema:
+                type: string
+                pattern: '^[a-f0-9]{24}$'
+            example: 69cbd2f132c8b7152e9aa720
+        agreementTemplateId:
+            name: agreementTemplateId
+            in: path
+            required: true
+            description: Id of the agreement template
+            schema:
+                type: string
+                pattern: '^[a-f0-9]{24}$'
+            example: 69cbd30332c8b7152e9aa73a
         agreementTemplateName:
             name: agreementTemplateName
             in: path
@@ -5706,6 +5740,10 @@ components:
                 contract:
                     type: object
                     properties:
+                        agreementTemplateId:
+                            type: string
+                            description: Id of the agreement template
+                            example: 69cbd30332c8b7152e9aa73a
                         agreementTemplateName:
                             type: string
                             description: Resolved name of the agreement template

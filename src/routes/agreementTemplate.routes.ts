@@ -3,6 +3,7 @@ import * as agreementTemplateController from '../controllers/agreementTemplate.c
 import {
     existingAgreementTemplate,
     validateCreateAgreementTemplate,
+    validateGetAgreementTemplate,
     validateGetAgreementTemplates,
     validateUpdateAgreementTemplate,
 } from '../middlewares/agreementTemplate.validator.js';
@@ -24,10 +25,10 @@ agreementTemplateRoutes.get(
 );
 
 agreementTemplateRoutes.get(
-    '/organizations/:orgName/agreementTemplates/:agreementTemplateName',
-    checkServiceAuthentication,
-    existingAgreementTemplate((req) => req.params.agreementTemplateName),
-    agreementTemplateController.getAgreementTemplateByOrganization,
+    '/organizations/:orgId/agreementTemplates/:agreementTemplateId',
+    anyOf(checkUserAuthentication, checkServiceAuthentication),
+    validateGetAgreementTemplate,
+    agreementTemplateController.getAgreementTemplateById,
 );
 
 agreementTemplateRoutes.post(
