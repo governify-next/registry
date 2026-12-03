@@ -23,7 +23,7 @@ export const deleteGuaranteesByTemplateId = async (agreementTemplateId: Types.Ob
     return await Guarantee.deleteMany({ agreementTemplateId: agreementTemplateId });
 };
 
-export const resolveGuaranteeById = async (guaranteeId: Types.ObjectId) => {
+export const getGuaranteeById = async (guaranteeId: Types.ObjectId) => {
     return await Guarantee.findOne({ _id: guaranteeId });
 };
 

@@ -203,10 +203,11 @@ export const existingAgreementTemplate = (getTemplateName: (req: Request) => str
 
 const existingAgreementTemplateById = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const agreementTemplate = await agreementTemplateService.getCleanAgreementTemplateById(
-            new Types.ObjectId(req.params.orgId),
-            new Types.ObjectId(req.params.agreementTemplateId),
-        );
+        const agreementTemplate =
+            await agreementTemplateService.getCleanAgreementTemplateByIdAndOrganization(
+                new Types.ObjectId(req.params.orgId),
+                new Types.ObjectId(req.params.agreementTemplateId),
+            );
         if (!agreementTemplate)
             return next(
                 new NotFoundError(
@@ -223,10 +224,11 @@ const canReadAgreementTemplate = async (req: Request, res: Response, next: NextF
     try {
         if (req.serviceAuth) return next();
 
-        const agreementTemplate = await agreementTemplateService.getCleanAgreementTemplateById(
-            new Types.ObjectId(req.params.orgId),
-            new Types.ObjectId(req.params.agreementTemplateId),
-        );
+        const agreementTemplate =
+            await agreementTemplateService.getCleanAgreementTemplateByIdAndOrganization(
+                new Types.ObjectId(req.params.orgId),
+                new Types.ObjectId(req.params.agreementTemplateId),
+            );
         if (agreementTemplate!.isPublic) return next();
 
         await scopeManagerIntegration.getOrganizationById(

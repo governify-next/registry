@@ -1,6 +1,6 @@
 export interface IAgreementVersionData {
     contract: {
-        agreementTemplateName: string;
+        agreementTemplateId: string;
         validity: {
             timezone: string;
             initial: Date;

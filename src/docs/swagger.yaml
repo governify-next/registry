@@ -382,7 +382,8 @@ paths:
                 Returns all agreement templates belonging to the specified organization,
                 each one assembled with its associated guarantees array.
                 With `includePublicFromOthers=true`, it also returns the public agreement templates of
-                the rest of organizations.
+                the rest of organizations, except those whose name matches an agreement template of
+                the organization, since that one is used in their place when creating a version.
             parameters:
                 - in: query
                   name: includePublicFromOthers
@@ -390,7 +391,7 @@ paths:
                   schema:
                       type: boolean
                       default: false
-                  description: If `true`, also returns the public agreement templates of other organizations.
+                  description: If `true`, also returns the public agreement templates of other organizations whose name does not match one of the organization.
             responses:
                 '200':
                     description: List of agreement templates retrieved successfully
@@ -1393,9 +1394,14 @@ paths:
             description: |
                 Creates a new agreement version within the specified collection.
                 The version number is auto-incremented. The new version becomes the
-                auditable version automatically. Each signature must reference by name a
-                GuaranteeTemplate configured in the selected AgreementTemplate and include its
-                audit configuration. Validation occurs before any signatures are created.
+                auditable version automatically. The AgreementTemplate must belong to the organization or be public. 
+                When it is a public template of another
+                organization, the organization's template with the same name is used if it exists;
+                otherwise, it is first copied into the organization as a private template, and the
+                copy is removed if the version cannot be created. Each signature must reference by
+                name a GuaranteeTemplate configured in the selected AgreementTemplate and include its
+                audit configuration. Validation occurs before any template is copied or any
+                signatures are created.
                 When the collection has an auditable version without an early termination, that
                 version's validity determines the automatic termination date. If it has not
                 started yet, it is terminated at its own validity start; if it is currently valid,
@@ -3376,7 +3382,7 @@ components:
                         $ref: '#/components/schemas/AgreementVersionInput'
                     example:
                         contract:
-                            agreementTemplateName: tpa-US-PSG2-2526
+                            agreementTemplateId: 69cbd30332c8b7152e9aa73a
                             validity:
                                 timezone: America/Los_Angeles
                                 initial: '2024-01-01T00:00:00.000Z'
@@ -5999,15 +6005,13 @@ components:
                 contract:
                     type: object
                     required:
-                        - agreementTemplateName
+                        - agreementTemplateId
                         - validity
                     properties:
-                        agreementTemplateName:
+                        agreementTemplateId:
                             type: string
-                            description: Name of an existing agreement template in the organization
-                            minLength: 3
-                            maxLength: 100
-                            example: tpa-US-PSG2-2526
+                            description: Id of an agreement template of the organization or a public one of another organization
+                            example: 69cbd30332c8b7152e9aa73a
                         validity:
                             type: object
                             required:

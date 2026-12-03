@@ -112,11 +112,14 @@ export const buildAndSaveGuarantees = async (
     await guaranteeService.createGuarantees(configToSave);
 };
 
-export const getCleanAgreementTemplateById = async (
+export const getCleanAgreementTemplateByIdAndOrganization = async (
     orgId: Types.ObjectId,
     agreementTemplateId: Types.ObjectId,
 ) => {
-    return await agreementTemplateRepository.getAgreementTemplateById(orgId, agreementTemplateId);
+    return await agreementTemplateRepository.getAgreementTemplateByIdAndOrganization(
+        orgId,
+        agreementTemplateId,
+    );
 };
 
 export const getAgreementTemplateById = async (
@@ -124,7 +127,7 @@ export const getAgreementTemplateById = async (
     agreementTemplateId: Types.ObjectId,
     expand = false,
 ) => {
-    const template = await getCleanAgreementTemplateById(orgId, agreementTemplateId);
+    const template = await getCleanAgreementTemplateByIdAndOrganization(orgId, agreementTemplateId);
 
     return expand
         ? await assembleTemplateWithGuaranteesAndConfigs(template!)
@@ -143,15 +146,29 @@ export const getCleanAgreementTemplateByOrganization = async (
     return template;
 };
 
+const getOrganizationAndNotCopiedPublicAgreementTemplates = async (orgId: Types.ObjectId) => {
+    const templates =
+        await agreementTemplateRepository.getAgreementTemplatesByOrganizationOrPublic(orgId);
+    const organizationTemplateNames = new Set(
+        templates
+            .filter((template) => template.orgId.equals(orgId))
+            .map((template) => template.name),
+    );
+
+    return templates.filter(
+        (template) => template.orgId.equals(orgId) || !organizationTemplateNames.has(template.name),
+    );
+};
+
 export const getAgreementTemplatesByOrganization = async (
     orgId: Types.ObjectId,
     includePublicFromOthers = false,
 ) => {
     const templates = includePublicFromOthers
-        ? await agreementTemplateRepository.getAgreementTemplatesByOrganizationOrPublic(orgId)
+        ? await getOrganizationAndNotCopiedPublicAgreementTemplates(orgId)
         : await agreementTemplateRepository.getAgreementTemplatesByOrganization(orgId);
 
-    return await Promise.all(templates.map((t) => assembleTemplateWithGuarantees(t)));
+    return await Promise.all(templates.map((template) => assembleTemplateWithGuarantees(template)));
 };
 
 // TODO: unified both functions with a control attribute
@@ -205,6 +222,62 @@ export const getPublicAgreementTemplates = async () => {
     return await Promise.all(templates.map((t) => assembleTemplateWithGuarantees(t)));
 };
 
-export const resolveAgreementTemplateById = async (templateId: Types.ObjectId) => {
-    return await agreementTemplateRepository.resolveAgreementTemplateById(templateId);
+export const getCleanAgreementTemplateById = async (templateId: Types.ObjectId) => {
+    return await agreementTemplateRepository.getAgreementTemplateById(templateId);
+};
+
+export const resolveAgreementTemplateForOrganization = async (
+    orgId: Types.ObjectId,
+    agreementTemplateId: Types.ObjectId,
+) => {
+    const template =
+        await agreementTemplateRepository.getAgreementTemplateById(agreementTemplateId);
+
+    if (!template || template.orgId.equals(orgId)) return template;
+    if (!template.isPublic) return null;
+
+    const organizationTemplate =
+        await agreementTemplateRepository.getAgreementTemplateByOrganization(orgId, template.name);
+
+    return organizationTemplate ?? template;
+};
+
+export const copyAgreementTemplateToOrganization = async (
+    orgId: Types.ObjectId,
+    agreementTemplate: IAgreementTemplate,
+) => {
+    const { name, displayName, description } = agreementTemplate;
+    const copiedTemplate = await agreementTemplateRepository.createAgreementTemplate(orgId, {
+        name,
+        displayName,
+        description,
+        isPublic: false,
+    });
+
+    const guarantees = await guaranteeService.getGuaranteesByAgreementTemplateId(
+        agreementTemplate._id,
+    );
+    await guaranteeService.createGuarantees(
+        guarantees.map((guarantee) => {
+            const {
+                guaranteeTemplateId,
+                position,
+                comparator,
+                threshold,
+                window,
+                evolutiveWindow,
+            } = guarantee.toObject();
+            return {
+                agreementTemplateId: copiedTemplate._id,
+                guaranteeTemplateId,
+                position,
+                comparator,
+                threshold,
+                window,
+                evolutiveWindow,
+            };
+        }),
+    );
+
+    return copiedTemplate;
 };

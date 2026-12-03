@@ -3,8 +3,8 @@ import { IGuarantee } from '../models/guarantee.model.js';
 import * as guaranteeRepository from '../repositories/guarantee.repository.js';
 import * as guaranteeTemplateService from '../services/guaranteeTemplate.service.js';
 
-export const resolveGuaranteeById = async (guaranteeId: Types.ObjectId) => {
-    return await guaranteeRepository.resolveGuaranteeById(guaranteeId);
+export const getGuaranteeById = async (guaranteeId: Types.ObjectId) => {
+    return await guaranteeRepository.getGuaranteeById(guaranteeId);
 };
 
 export const getGuaranteesWithTemplatesByAgreementTemplateId = async (

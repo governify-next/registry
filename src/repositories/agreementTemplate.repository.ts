@@ -20,7 +20,7 @@ export const getAgreementTemplateByOrganization = async (
     return await AgreementTemplate.findOne({ orgId: orgId, name: agreementTemplateName });
 };
 
-export const getAgreementTemplateById = async (
+export const getAgreementTemplateByIdAndOrganization = async (
     orgId: Types.ObjectId,
     agreementTemplateId: Types.ObjectId,
 ) => {
@@ -53,6 +53,6 @@ export const getPublicAgreementTemplates = async () => {
     return await AgreementTemplate.find({ isPublic: true });
 };
 
-export const resolveAgreementTemplateById = async (templateId: Types.ObjectId) => {
+export const getAgreementTemplateById = async (templateId: Types.ObjectId) => {
     return await AgreementTemplate.findOne({ _id: templateId });
 };
