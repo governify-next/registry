@@ -76,8 +76,8 @@ describe('selective signature assembly', () => {
         const getSignaturesSpy = vi
             .spyOn(signatureRepository, 'getSignaturesByIds')
             .mockResolvedValue([selectedSignature] as never);
-        const resolveGuaranteeSpy = vi
-            .spyOn(guaranteeService, 'resolveGuaranteeById')
+        const getGuaranteeByIdSpy = vi
+            .spyOn(guaranteeService, 'getGuaranteeById')
             .mockResolvedValue({
                 guaranteeTemplateId,
                 comparator: '>=',
@@ -99,7 +99,7 @@ describe('selective signature assembly', () => {
                 numericExpression: 'metric',
                 metrics: [],
             } as never);
-        vi.spyOn(agreementTemplateService, 'resolveAgreementTemplateById').mockResolvedValue({
+        vi.spyOn(agreementTemplateService, 'getCleanAgreementTemplateById').mockResolvedValue({
             name: 'Agreement template',
         } as never);
 
@@ -108,7 +108,7 @@ describe('selective signature assembly', () => {
         ]);
 
         expect(getSignaturesSpy).toHaveBeenCalledWith([secondSignatureId]);
-        expect(resolveGuaranteeSpy).toHaveBeenCalledTimes(1);
+        expect(getGuaranteeByIdSpy).toHaveBeenCalledTimes(1);
         expect(resolveGuaranteeTemplateSpy).toHaveBeenCalledTimes(1);
         expect(assembledAgreementVersion.contract.signatures).toHaveLength(1);
         expect(assembledAgreementVersion.contract.signatures[0].signatureId).toBe(
@@ -128,7 +128,7 @@ describe('selective signature assembly', () => {
         const agreementSignatureId = new Types.ObjectId();
         const unknownSignatureId = new Types.ObjectId();
         const getSignaturesSpy = vi.spyOn(signatureRepository, 'getSignaturesByIds');
-        const resolveGuaranteeSpy = vi.spyOn(guaranteeService, 'resolveGuaranteeById');
+        const getGuaranteeByIdSpy = vi.spyOn(guaranteeService, 'getGuaranteeById');
         const agreementVersion = {
             versionNumber: 1,
             contract: {
@@ -145,7 +145,7 @@ describe('selective signature assembly', () => {
             details: { unknownSignatureIds: [unknownSignatureId.toString()] },
         });
         expect(getSignaturesSpy).not.toHaveBeenCalled();
-        expect(resolveGuaranteeSpy).not.toHaveBeenCalled();
+        expect(getGuaranteeByIdSpy).not.toHaveBeenCalled();
     });
 });
 

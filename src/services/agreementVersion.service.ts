@@ -1,8 +1,13 @@
+import { Types } from 'mongoose';
 import { IAgreementCollection, IAgreementVersion } from '../models/agreementCollection.model.js';
 import * as agreementVersionRepository from '../repositories/agreementVersion.repository.js';
 import { IAgreementVersionPayload } from '../types/agreementVersion.types.js';
 import { getCleanAgreementCollectionByScope } from './agreementCollection.service.js';
-import { getCleanAgreementTemplateByOrganization } from './agreementTemplate.service.js';
+import {
+    copyAgreementTemplateToOrganization,
+    deleteAgreementTemplateByOrganization,
+    resolveAgreementTemplateForOrganization,
+} from './agreementTemplate.service.js';
 import * as scopeManagerIntegration from '../integrations/scope-manager.integration.js';
 import * as stateService from './state.service.js';
 import {
@@ -114,36 +119,47 @@ export const createAgreementVersionByCollection = async (
     const versionNumbers = agreementCollection!.agreementVersions.map((v) => v.versionNumber);
     const newVersionNumber = Math.max(0, ...versionNumbers) + 1;
 
-    // 3. Get the agreement template id
+    // 3. Resolve the agreement template, copying it into the organization if it belongs to another one
     const organization = await scopeManagerIntegration.getOrganizationByName(orgName);
-    const agreementTemplate = await getCleanAgreementTemplateByOrganization(
+    const resolvedTemplate = await resolveAgreementTemplateForOrganization(
         organization!._id,
-        versionData.contract.agreementTemplateName,
+        new Types.ObjectId(versionData.contract.agreementTemplateId),
     );
-    const agreementTemplateId = agreementTemplate!._id;
+    const isFromOtherOrganization = !resolvedTemplate!.orgId.equals(organization!._id);
+    const agreementTemplate = isFromOtherOrganization
+        ? await copyAgreementTemplateToOrganization(organization!._id, resolvedTemplate!)
+        : resolvedTemplate!;
 
-    // 4. Create the signatures
-    const newSignatures = await createSignaturesByVersion(signatures, agreementTemplateId);
-    const signaturesId = newSignatures.map((s) => s._id);
+    let createdVersion: IAgreementVersion | undefined;
+    try {
+        // 4. Create the signatures
+        const newSignatures = await createSignaturesByVersion(signatures, agreementTemplate._id);
+        const signaturesId = newSignatures.map((signature) => signature._id);
 
-    // 5. Build and create the agreementVersion
-    const agreementVersion = {
-        versionNumber: newVersionNumber,
-        contract: {
-            agreementTemplateId: agreementTemplateId,
-            validity: versionData.contract.validity,
-            signaturesId,
-        },
-    };
+        // 5. Build and create the agreementVersion
+        const agreementVersion = {
+            versionNumber: newVersionNumber,
+            contract: {
+                agreementTemplateId: agreementTemplate._id,
+                validity: versionData.contract.validity,
+                signaturesId,
+            },
+        };
 
-    const updatedCollection = await agreementVersionRepository.createAgreementVersion(
-        agreementCollection!._id,
-        agreementVersion,
-    );
+        const updatedCollection = await agreementVersionRepository.createAgreementVersion(
+            agreementCollection!._id,
+            agreementVersion,
+        );
 
-    const createdVersion = updatedCollection!.agreementVersions.find(
-        (v) => v.versionNumber === newVersionNumber,
-    );
+        createdVersion = updatedCollection!.agreementVersions.find(
+            (version) => version.versionNumber === newVersionNumber,
+        );
+    } catch (err) {
+        // 5.1 Remove the copied agreement template so a failed creation leaves no trace
+        if (isFromOtherOrganization)
+            await deleteAgreementTemplateByOrganization(organization!._id, agreementTemplate.name);
+        throw err;
+    }
 
     // 6. If there was a previous version, modify its earlyTermination date
     if (previousAgreementVersion && previousVersionEarlyTermination) {
