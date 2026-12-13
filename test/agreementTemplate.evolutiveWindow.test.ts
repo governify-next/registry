@@ -1,5 +1,4 @@
 import express, { type NextFunction, type Request, type Response } from 'express';
-import request from 'supertest';
 import { Types } from 'mongoose';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { agreementTemplateRoutes } from '../src/routes/agreementTemplate.routes.js';
@@ -12,6 +11,7 @@ import {
 } from '../src/services/signature.service.js';
 import type { IAgreementVersion } from '../src/models/agreementCollection.model.js';
 import { sendError } from '../src/utils/standardResponse.js';
+import { serviceRequest } from './serviceRequest.js';
 
 const url = '/organizations/demo/agreementTemplates';
 const window = { period: [{ unit: 'hour', value: 1 }], anchorDate: '2026-09-20T22:00:00.000Z' };
@@ -56,15 +56,16 @@ describe('agreement template evolutive windows', () => {
         'persists and returns the submitted evolutive window %j',
         async (value) => {
             const body = payload();
-            const response = await request(app)
+            const response = await serviceRequest(app)
                 .post(url)
                 .send({ ...body, guarantees: [{ ...body.guarantees[0], evolutiveWindow: value }] });
             expect(response.status).toBe(201);
             expect(response.body.data.guarantees[0].evolutiveWindow).toEqual(value);
             const { orgId, _id } = response.body.data;
-            const read = await request(app).get(
+            const read = await serviceRequest(app).get(
                 `/organizations/${orgId}/agreementTemplates/${_id}`,
             );
+            expect(read.status).toBe(200);
             expect(read.body.data.guarantees[0].evolutiveWindow).toEqual(value);
             const stored = await Guarantee.findOne().lean();
             expect(stored?.evolutiveWindow?.anchorDate ?? null).toEqual(
@@ -134,7 +135,7 @@ describe('agreement template evolutive windows', () => {
             guarantees: [{ ...body.guarantees[0], evolutiveWindow: value }],
         };
         for (const method of ['post', 'put'] as const) {
-            const response = await request(app)
+            const response = await serviceRequest(app)
                 [method](method === 'post' ? url : `${url}/${body.name}`)
                 .send(invalid);
             expect(response.status).toBe(400);
@@ -163,7 +164,7 @@ describe('agreement template evolutive windows', () => {
                 { unit: 'second', value: 29 },
             ],
         };
-        expect((await request(app).post(url).send(body)).status).toBe(201);
+        expect((await serviceRequest(app).post(url).send(body)).status).toBe(201);
     });
 
     it('accepts null and a configured window in separate guarantees without skipping validation', async () => {
@@ -178,11 +179,11 @@ describe('agreement template evolutive windows', () => {
             { ...body.guarantees[0], evolutiveWindow: null },
             { ...body.guarantees[0], guaranteeTemplateName: 'SECOND' },
         ];
-        const created = await request(app)
+        const created = await serviceRequest(app)
             .post(url)
             .send({ ...body, guarantees });
         expect(created.status).toBe(201);
-        const changed = await request(app)
+        const changed = await serviceRequest(app)
             .put(`${url}/${body.name}`)
             .send({
                 ...body,
@@ -195,7 +196,7 @@ describe('agreement template evolutive windows', () => {
             ),
         ).toBe(true);
         guarantees[1].evolutiveWindow = window;
-        const rejected = await request(app)
+        const rejected = await serviceRequest(app)
             .put(`${url}/${body.name}`)
             .send({ ...body, guarantees });
         expect(rejected.status).toBe(400);
@@ -204,7 +205,7 @@ describe('agreement template evolutive windows', () => {
 
     it('still requires a valid consolidation window when evolutiveWindow is null', async () => {
         const body = payload();
-        const response = await request(app)
+        const response = await serviceRequest(app)
             .post(url)
             .send({
                 ...body,

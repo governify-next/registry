@@ -1,8 +1,9 @@
+import { randomBytes } from 'node:crypto';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
 import { afterAll, afterEach, beforeAll } from 'vitest';
 
-process.env.SERVICE_AUTHENTICATION_ENABLED = 'false';
+process.env.JWT_SECRET = randomBytes(32).toString('hex');
 
 let mongo: MongoMemoryServer;
 
