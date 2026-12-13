@@ -1,5 +1,6 @@
-import { body, validationResult } from 'express-validator';
+import { body, param, query, validationResult } from 'express-validator';
 import { type Request, type Response, type NextFunction } from 'express';
+import { Types } from 'mongoose';
 import * as agreementTemplateService from '../services/agreementTemplate.service.js';
 import * as guaranteeTemplateService from '../services/guaranteeTemplate.service.js';
 import { DuplicateKeyError, ValidationError, NotFoundError } from '../utils/customErrors.js';
@@ -200,7 +201,66 @@ export const existingAgreementTemplate = (getTemplateName: (req: Request) => str
     };
 };
 
+const existingAgreementTemplateById = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const agreementTemplate =
+            await agreementTemplateService.getCleanAgreementTemplateByIdAndOrganization(
+                new Types.ObjectId(req.params.orgId),
+                new Types.ObjectId(req.params.agreementTemplateId),
+            );
+        if (!agreementTemplate)
+            return next(
+                new NotFoundError(
+                    `AgreementTemplate '${req.params.agreementTemplateId}' not found`,
+                ),
+            );
+        next();
+    } catch (err) {
+        next(err);
+    }
+};
+
+const canReadAgreementTemplate = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        if (req.serviceAuth) return next();
+
+        const agreementTemplate =
+            await agreementTemplateService.getCleanAgreementTemplateByIdAndOrganization(
+                new Types.ObjectId(req.params.orgId),
+                new Types.ObjectId(req.params.agreementTemplateId),
+            );
+        if (agreementTemplate!.isPublic) return next();
+
+        await scopeManagerIntegration.getOrganizationById(
+            req.params.orgId,
+            req.headers.authorization,
+        );
+        next();
+    } catch (err) {
+        next(err);
+    }
+};
+
 // ─── Middleware ────────────────────────────────────────────────────
+
+export const validateGetAgreementTemplate = [
+    param('orgId').isMongoId().withMessage('orgId must be a valid MongoDB ObjectId'),
+    param('agreementTemplateId')
+        .isMongoId()
+        .withMessage('agreementTemplateId must be a valid MongoDB ObjectId'),
+    query('expand').optional().isIn(['true', 'false']).withMessage('expand must be true or false'),
+    collectValidationErrors,
+    existingAgreementTemplateById,
+    canReadAgreementTemplate,
+];
+
+export const validateGetAgreementTemplates = [
+    query('includePublicFromOthers')
+        .optional()
+        .isIn(['true', 'false'])
+        .withMessage('includePublicFromOthers must be true or false'),
+    collectValidationErrors,
+];
 
 export const validateCreateAgreementTemplate = [
     // Field validation

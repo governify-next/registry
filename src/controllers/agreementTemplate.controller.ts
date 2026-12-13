@@ -1,20 +1,15 @@
 import { Request, Response, NextFunction } from 'express';
+import { Types } from 'mongoose';
 import { sendSuccess } from '../utils/standardResponse.js';
 import * as agreementTemplateService from '../services/agreementTemplate.service.js';
 import * as scopeManagerIntegration from '../integrations/scope-manager.integration.js';
 
-export const getAgreementTemplateByOrganization = async (
-    req: Request,
-    res: Response,
-    next: NextFunction,
-) => {
+export const getAgreementTemplateById = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const organization = await scopeManagerIntegration.getOrganizationByName(
-            req.params.orgName,
-        );
-        const agreementTemplate = await agreementTemplateService.getAgreementTemplateByOrganization(
-            organization!._id,
-            req.params.agreementTemplateName,
+        const agreementTemplate = await agreementTemplateService.getAgreementTemplateById(
+            new Types.ObjectId(req.params.orgId),
+            new Types.ObjectId(req.params.agreementTemplateId),
+            req.query.expand === 'true',
         );
         return sendSuccess(res, { data: agreementTemplate });
     } catch (err) {
@@ -32,7 +27,10 @@ export const getAgreementTemplatesByOrganization = async (
             req.params.orgName,
         );
         const agreementTemplates =
-            await agreementTemplateService.getAgreementTemplatesByOrganization(organization!._id);
+            await agreementTemplateService.getAgreementTemplatesByOrganization(
+                organization!._id,
+                req.query.includePublicFromOthers === 'true',
+            );
         return sendSuccess(res, { data: agreementTemplates });
     } catch (err) {
         next(err);

@@ -61,7 +61,11 @@ describe('agreement template evolutive windows', () => {
                 .send({ ...body, guarantees: [{ ...body.guarantees[0], evolutiveWindow: value }] });
             expect(response.status).toBe(201);
             expect(response.body.data.guarantees[0].evolutiveWindow).toEqual(value);
-            const read = await serviceRequest(app).get(`${url}/${body.name}`);
+            const { orgId, _id } = response.body.data;
+            const read = await serviceRequest(app).get(
+                `/organizations/${orgId}/agreementTemplates/${_id}`,
+            );
+            expect(read.status).toBe(200);
             expect(read.body.data.guarantees[0].evolutiveWindow).toEqual(value);
             const stored = await Guarantee.findOne().lean();
             expect(stored?.evolutiveWindow?.anchorDate ?? null).toEqual(

@@ -381,6 +381,17 @@ paths:
             description: |
                 Returns all agreement templates belonging to the specified organization,
                 each one assembled with its associated guarantees array.
+                With `includePublicFromOthers=true`, it also returns the public agreement templates of
+                the rest of organizations, except those whose name matches an agreement template of
+                the organization, since that one is used in their place when creating a version.
+            parameters:
+                - in: query
+                  name: includePublicFromOthers
+                  required: false
+                  schema:
+                      type: boolean
+                      default: false
+                  description: If `true`, also returns the public agreement templates of other organizations whose name does not match one of the organization.
             responses:
                 '200':
                     description: List of agreement templates retrieved successfully
@@ -419,6 +430,8 @@ paths:
                                                       value: 1
                                                 anchorDate: '2024-01-01T00:00:00.000Z'
                                 error: null
+                '400':
+                    $ref: '#/components/responses/ValidationError'
                 '404':
                     $ref: '#/components/responses/OrganizationNotFound'
                 '500':
@@ -480,18 +493,31 @@ paths:
                 '500':
                     $ref: '#/components/responses/InternalError'
 
-    /api/v1/organizations/{orgName}/agreementTemplates/{agreementTemplateName}:
+    /api/v1/organizations/{orgId}/agreementTemplates/{agreementTemplateId}:
         parameters:
-            - $ref: '#/components/parameters/orgName'
-            - $ref: '#/components/parameters/agreementTemplateName'
+            - $ref: '#/components/parameters/orgId'
+            - $ref: '#/components/parameters/agreementTemplateId'
         get:
             tags:
                 - AgreementTemplates
-            summary: Get an agreement template by name
-            operationId: getAgreementTemplateByOrganization
+            summary: Get an agreement template by id
+            operationId: getAgreementTemplateById
+            security:
+                - BearerAuth: []
             description: |
-                Returns a specific agreement template identified by its name within the
-                organization, assembled with its associated guarantees array.
+                Returns the agreement template identified by its id within the organization
+                that owns it, assembled with its associated guarantees array.
+                When `expand=true`, each guarantee also includes the `info` and `numericExpression`
+                of its guarantee template and its metrics, each with its event and fetchers.
+            parameters:
+                - in: query
+                  name: expand
+                  required: false
+                  schema:
+                      type: string
+                      enum: ['true', 'false']
+                      default: 'false'
+                  description: If `true`, returns the guarantees with their metrics, events and fetchers.
             responses:
                 '200':
                     description: Agreement template found
@@ -503,11 +529,24 @@ paths:
                                     - type: object
                                       properties:
                                           data:
-                                              $ref: '#/components/schemas/AgreementTemplate'
+                                              oneOf:
+                                                  - $ref: '#/components/schemas/AgreementTemplate'
+                                                  - $ref: '#/components/schemas/ExpandedAgreementTemplate'
+                '400':
+                    $ref: '#/components/responses/ValidationError'
+                '401':
+                    $ref: '#/components/responses/Unauthorized'
+                '403':
+                    $ref: '#/components/responses/Forbidden'
                 '404':
                     $ref: '#/components/responses/AgreementTemplateNotFound'
                 '500':
                     $ref: '#/components/responses/InternalError'
+
+    /api/v1/organizations/{orgName}/agreementTemplates/{agreementTemplateName}:
+        parameters:
+            - $ref: '#/components/parameters/orgName'
+            - $ref: '#/components/parameters/agreementTemplateName'
         put:
             tags:
                 - AgreementTemplates
@@ -1258,6 +1297,7 @@ paths:
                                 data:
                                     - versionNumber: 1
                                       contract:
+                                          agreementTemplateId: 69cbd30332c8b7152e9aa73a
                                           agreementTemplateName: tpa-US-PSG2-2526
                                           validity:
                                               timezone: America/Los_Angeles
@@ -1354,9 +1394,14 @@ paths:
             description: |
                 Creates a new agreement version within the specified collection.
                 The version number is auto-incremented. The new version becomes the
-                auditable version automatically. Each signature must reference by name a
-                GuaranteeTemplate configured in the selected AgreementTemplate and include its
-                audit configuration. Validation occurs before any signatures are created.
+                auditable version automatically. The AgreementTemplate must belong to the organization or be public. 
+                When it is a public template of another
+                organization, the organization's template with the same name is used if it exists;
+                otherwise, it is first copied into the organization as a private template, and the
+                copy is removed if the version cannot be created. Each signature must reference by
+                name a GuaranteeTemplate configured in the selected AgreementTemplate and include its
+                audit configuration. Validation occurs before any template is copied or any
+                signatures are created.
                 When the collection has an auditable version without an early termination, that
                 version's validity determines the automatic termination date. If it has not
                 started yet, it is terminated at its own validity start; if it is currently valid,
@@ -1446,6 +1491,7 @@ paths:
                                 data:
                                     versionNumber: 1
                                     contract:
+                                        agreementTemplateId: 69cbd30332c8b7152e9aa73a
                                         agreementTemplateName: tpa-US-PSG2-2526
                                         validity:
                                             timezone: America/Los_Angeles
@@ -1711,6 +1757,7 @@ paths:
                                     agreementVersion:
                                         versionNumber: 1
                                         contract:
+                                            agreementTemplateId: 69cbd30332c8b7152e9aa73a
                                             agreementTemplateName: tpa-US-PSG2-2526
                                             signatures:
                                                 - signatureId: 69cbea571d5009a043619276
@@ -3056,6 +3103,24 @@ components:
             schema:
                 type: string
             example: GT_CORRELATION_COUNT_SNAP_GQL_ZENHUB_SNAP_GQL_GITHUB_ISSUES_WITH_BRANCHES_IN_PROGRESS_COLUMN_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN
+        orgId:
+            name: orgId
+            in: path
+            required: true
+            description: Id of the organization
+            schema:
+                type: string
+                pattern: '^[a-f0-9]{24}$'
+            example: 69cbd2f132c8b7152e9aa720
+        agreementTemplateId:
+            name: agreementTemplateId
+            in: path
+            required: true
+            description: Id of the agreement template
+            schema:
+                type: string
+                pattern: '^[a-f0-9]{24}$'
+            example: 69cbd30332c8b7152e9aa73a
         agreementTemplateName:
             name: agreementTemplateName
             in: path
@@ -3317,7 +3382,7 @@ components:
                         $ref: '#/components/schemas/AgreementVersionInput'
                     example:
                         contract:
-                            agreementTemplateName: tpa-US-PSG2-2526
+                            agreementTemplateId: 69cbd30332c8b7152e9aa73a
                             validity:
                                 timezone: America/Los_Angeles
                                 initial: '2024-01-01T00:00:00.000Z'
@@ -4557,6 +4622,120 @@ components:
                 evolutiveWindow:
                     $ref: '#/components/schemas/EvolutiveWindow'
 
+        ExpandedAgreementTemplate:
+            description: Agreement template returned with `expand=true`.
+            allOf:
+                - $ref: '#/components/schemas/AgreementTemplate'
+                - type: object
+                  properties:
+                      guarantees:
+                          type: array
+                          items:
+                              $ref: '#/components/schemas/ExpandedGuaranteeEntry'
+
+        ExpandedGuaranteeEntry:
+            description: Guarantee entry with its guarantee template data and the metrics to configure.
+            allOf:
+                - $ref: '#/components/schemas/IGuaranteeEntry'
+                - type: object
+                  required:
+                      - info
+                      - numericExpression
+                      - metrics
+                  properties:
+                      info:
+                          $ref: '#/components/schemas/Info'
+                      numericExpression:
+                          type: string
+                          example: MT_COUNT_SNAP_GQL_GITHUB_ISSUES_IN_PROGRESS_COLUMN_ASSIGNED_TO_MEMBERS_TASK_TYPE
+                      metrics:
+                          type: array
+                          items:
+                              $ref: '#/components/schemas/ExpandedMetricEntry'
+
+        ExpandedMetricEntry:
+            type: object
+            description: |
+                Metric of a guarantee template with its event and fetchers. `processConfig` and
+                `fetcherConfig` are the JSON Schemas (draft 2020-12) of the configuration to fill in.
+            required:
+                - metricName
+                - info
+                - event
+            properties:
+                metricName:
+                    type: string
+                    example: MT_COUNT_SNAP_GQL_GITHUB_ISSUES_IN_PROGRESS_COLUMN_ASSIGNED_TO_MEMBERS_TASK_TYPE
+                info:
+                    $ref: '#/components/schemas/Info'
+                event:
+                    type: object
+                    required:
+                        - eventId
+                        - info
+                        - fetcherConfigs
+                        - processConfig
+                    properties:
+                        eventId:
+                            type: string
+                            example: EV_SNAP_GQL_GITHUB_ISSUES_BY_COLUMN_ASSIGNED_TO_MEMBERS_BY_TYPE
+                        info:
+                            $ref: '#/components/schemas/Info'
+                        fetcherConfigs:
+                            type: array
+                            items:
+                                type: object
+                                required:
+                                    - fetcherId
+                                    - info
+                                    - fetcherConfig
+                                properties:
+                                    fetcherId:
+                                        type: string
+                                        example: FT_SNAP_GQL_GITHUB_PROJECTV2_ITEMS
+                                    info:
+                                        $ref: '#/components/schemas/Info'
+                                    fetcherConfig:
+                                        type: object
+                                        description: JSON Schema of the fetcher configuration.
+                                        additionalProperties: true
+                                        example:
+                                            $schema: https://json-schema.org/draft/2020-12/schema
+                                            type: object
+                                            properties:
+                                                projectIds:
+                                                    type: array
+                                                    items:
+                                                        type: string
+                                                installationId:
+                                                    type: integer
+                                                    exclusiveMinimum: 0
+                                            required: [projectIds, installationId]
+                        processConfig:
+                            type: object
+                            description: JSON Schema of the event process configuration.
+                            additionalProperties: true
+                            example:
+                                $schema: https://json-schema.org/draft/2020-12/schema
+                                type: object
+                                properties:
+                                    columns:
+                                        type: array
+                                        minItems: 1
+                                        items:
+                                            type: string
+                                            minLength: 1
+                                    usernames:
+                                        type: array
+                                        minItems: 1
+                                        items:
+                                            type: string
+                                            minLength: 1
+                                    type:
+                                        type: string
+                                        minLength: 1
+                                required: [columns]
+
         EvolutiveWindow:
             type: object
             nullable: true
@@ -4722,7 +4901,7 @@ components:
 
         Info:
             type: object
-            description: Human-readable information about a guarantee template or a metric
+            description: Human-readable information about a guarantee template, a metric, an event or a fetcher
             required:
                 - title
                 - description
@@ -5694,6 +5873,10 @@ components:
                 contract:
                     type: object
                     properties:
+                        agreementTemplateId:
+                            type: string
+                            description: Id of the agreement template
+                            example: 69cbd30332c8b7152e9aa73a
                         agreementTemplateName:
                             type: string
                             description: Resolved name of the agreement template
@@ -5822,15 +6005,13 @@ components:
                 contract:
                     type: object
                     required:
-                        - agreementTemplateName
+                        - agreementTemplateId
                         - validity
                     properties:
-                        agreementTemplateName:
+                        agreementTemplateId:
                             type: string
-                            description: Name of an existing agreement template in the organization
-                            minLength: 3
-                            maxLength: 100
-                            example: tpa-US-PSG2-2526
+                            description: Id of an agreement template of the organization or a public one of another organization
+                            example: 69cbd30332c8b7152e9aa73a
                         validity:
                             type: object
                             required:

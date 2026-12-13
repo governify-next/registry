@@ -3,23 +3,26 @@ import { IGuarantee } from '../models/guarantee.model.js';
 import * as guaranteeRepository from '../repositories/guarantee.repository.js';
 import * as guaranteeTemplateService from '../services/guaranteeTemplate.service.js';
 
-export const resolveGuaranteeById = async (guaranteeId: Types.ObjectId) => {
-    return await guaranteeRepository.resolveGuaranteeById(guaranteeId);
+export const getGuaranteeById = async (guaranteeId: Types.ObjectId) => {
+    return await guaranteeRepository.getGuaranteeById(guaranteeId);
 };
 
-export const assembleGuarantee = async (guarantee: IGuarantee) => {
-    const guaranteeTemplate = await guaranteeTemplateService.findGuaranteeTemplateById(
-        guarantee.guaranteeTemplateId,
+export const getGuaranteesWithTemplatesByAgreementTemplateId = async (
+    agreementTemplateId: Types.ObjectId,
+) => {
+    const guarantees =
+        await guaranteeRepository.getGuaranteesByAgreementTemplateId(agreementTemplateId);
+
+    return await Promise.all(
+        guarantees.map(async (guarantee) => {
+            const guaranteeTemplate = await guaranteeTemplateService.findGuaranteeTemplateById(
+                guarantee.guaranteeTemplateId,
+            );
+            return { guarantee, guaranteeTemplate: guaranteeTemplate! };
+        }),
     );
-
-    return {
-        guaranteeTemplateName: guaranteeTemplate!.name,
-        comparator: guarantee.comparator,
-        threshold: guarantee.threshold,
-        window: guarantee.window,
-        evolutiveWindow: guarantee.evolutiveWindow,
-    };
 };
+
 export const createGuarantees = async (configs: Partial<IGuarantee>[]) => {
     return await guaranteeRepository.createGuarantees(configs);
 };

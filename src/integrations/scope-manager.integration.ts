@@ -40,6 +40,22 @@ export const getOrganizationByName = async (orgName: string, authorization?: str
     return result.data;
 };
 
+export const getOrganizationById = async (orgId: string, authorization?: string) => {
+    const response = await fetch(`${SCOPE_MANAGER_SERVICE_URL}/api/v1/organizations/id/${orgId}`, {
+        method: 'GET',
+        headers: authorization ? { Authorization: authorization } : getServiceHeaders(),
+    });
+
+    const result = await response.json();
+
+    if (!result.success)
+        throw new Error(
+            `Failed to fetch organization '${orgId}' from scope-manager (status: ${response.status})`,
+        );
+
+    return result.data;
+};
+
 export const getScopeIdsByOrganization = async (orgName: string) => {
     const response = await fetch(
         `${SCOPE_MANAGER_SERVICE_URL}/api/v1/organizations/${orgName}/scopes?flat=true`,

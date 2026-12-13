@@ -51,7 +51,7 @@ agreementVersionRoutes.delete(
 
 agreementVersionRoutes.post(
     '/organizations/:orgName/scopes/:scopeId/agreementCollections/:agColId/agreementVersions',
-    checkServiceAuthentication,
+    anyOf(checkUserAuthentication, checkServiceAuthentication),
     existingScope,
     existingAgreementCollection,
     validateComputerHealth,
