@@ -103,14 +103,16 @@ describe('create agreement version', () => {
                 agreementCollectionService,
                 'getCleanAgreementCollectionByScope',
             ).mockResolvedValue(agreementCollection as never);
+            const organizationId = new Types.ObjectId();
             vi.spyOn(scopeManagerIntegration, 'getOrganizationByName').mockResolvedValue({
-                _id: new Types.ObjectId(),
+                _id: organizationId,
             } as never);
             vi.spyOn(
                 agreementTemplateService,
-                'getCleanAgreementTemplateByOrganization',
+                'resolveAgreementTemplateForOrganization',
             ).mockResolvedValue({
                 _id: createdAgreementVersion.contract.agreementTemplateId,
+                orgId: organizationId,
             } as never);
             vi.spyOn(signatureService, 'createSignaturesByVersion').mockResolvedValue([
                 { _id: createdAgreementVersion.contract.signaturesId[0] },
@@ -133,7 +135,7 @@ describe('create agreement version', () => {
                 'agreement',
                 {
                     contract: {
-                        agreementTemplateName: 'agreement-template',
+                        agreementTemplateId: new Types.ObjectId().toString(),
                         validity: createdAgreementVersion.contract.validity,
                     },
                     signatures: [],
@@ -166,13 +168,17 @@ describe('create agreement version', () => {
             agreementCollectionService,
             'getCleanAgreementCollectionByScope',
         ).mockResolvedValue(agreementCollection as never);
+        const organizationId = new Types.ObjectId();
         vi.spyOn(scopeManagerIntegration, 'getOrganizationByName').mockResolvedValue({
-            _id: new Types.ObjectId(),
+            _id: organizationId,
         } as never);
         vi.spyOn(
             agreementTemplateService,
-            'getCleanAgreementTemplateByOrganization',
-        ).mockResolvedValue({ _id: createdAgreementVersion.contract.agreementTemplateId } as never);
+            'resolveAgreementTemplateForOrganization',
+        ).mockResolvedValue({
+            _id: createdAgreementVersion.contract.agreementTemplateId,
+            orgId: organizationId,
+        } as never);
         vi.spyOn(signatureService, 'createSignaturesByVersion').mockResolvedValue([
             { _id: createdAgreementVersion.contract.signaturesId[0] },
         ] as never);
@@ -190,7 +196,7 @@ describe('create agreement version', () => {
             'agreement',
             {
                 contract: {
-                    agreementTemplateName: 'agreement-template',
+                    agreementTemplateId: new Types.ObjectId().toString(),
                     validity: createdAgreementVersion.contract.validity,
                 },
                 signatures: [],

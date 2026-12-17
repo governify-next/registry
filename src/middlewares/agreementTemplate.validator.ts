@@ -1,13 +1,14 @@
-import { body, validationResult } from 'express-validator';
+import { body, param, query, validationResult } from 'express-validator';
 import { type Request, type Response, type NextFunction } from 'express';
+import { Types } from 'mongoose';
 import * as agreementTemplateService from '../services/agreementTemplate.service.js';
 import * as guaranteeTemplateService from '../services/guaranteeTemplate.service.js';
-import { getOrganizationOrFail } from './organization.validator.js';
 import { DuplicateKeyError, ValidationError, NotFoundError } from '../utils/customErrors.js';
 import { validateGuaranteeWindow } from './window.validator.js';
 import { fromPeriodToMilliseconds } from '../utils/window.util.js';
 import type { IAgreementTemplateGuaranteeInput } from '../types/agreementTemplate.types.js';
 import { comparators } from '../types/comparator.types.js';
+import * as scopeManagerIntegration from '../integrations/scope-manager.integration.js';
 
 // ─── Field validations ────────────────────────────
 
@@ -58,8 +59,8 @@ const guaranteesStructureValidation = [
         .withMessage('guaranteeTemplateName must be a string')
         .notEmpty()
         .withMessage('guaranteeTemplateName must not be empty')
-        .isLength({ min: 3, max: 100 })
-        .withMessage('guaranteeTemplateName must be between 3 and 100 characters'),
+        .isLength({ min: 3, max: 300 })
+        .withMessage('guaranteeTemplateName must be between 3 and 300 characters'),
     body('guarantees.*.comparator')
         .exists({ checkNull: true })
         .withMessage('Each guarantee entry must have a comparator')
@@ -130,7 +131,10 @@ const uniqueAgreementTemplateInOrganization = async (
     next: NextFunction,
 ) => {
     try {
-        const organization = await getOrganizationOrFail(req.params.orgName);
+        const organization = await scopeManagerIntegration.getOrganizationByName(
+            req.params.orgName,
+            req.headers.authorization,
+        );
 
         // If there is a param it is an update -> no conflict if the param name equals the body one
         if (req.params.agreementTemplateName && req.params.agreementTemplateName === req.body.name)
@@ -175,7 +179,10 @@ const noDuplicateGuaranteeTemplateNames = (req: Request, res: Response, next: Ne
 export const existingAgreementTemplate = (getTemplateName: (req: Request) => string) => {
     return async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const organization = await getOrganizationOrFail(req.params.orgName);
+            const organization = await scopeManagerIntegration.getOrganizationByName(
+                req.params.orgName,
+                req.headers.authorization,
+            );
 
             const agreementTemplate =
                 await agreementTemplateService.getCleanAgreementTemplateByOrganization(
@@ -194,7 +201,66 @@ export const existingAgreementTemplate = (getTemplateName: (req: Request) => str
     };
 };
 
+const existingAgreementTemplateById = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const agreementTemplate =
+            await agreementTemplateService.getCleanAgreementTemplateByIdAndOrganization(
+                new Types.ObjectId(req.params.orgId),
+                new Types.ObjectId(req.params.agreementTemplateId),
+            );
+        if (!agreementTemplate)
+            return next(
+                new NotFoundError(
+                    `AgreementTemplate '${req.params.agreementTemplateId}' not found`,
+                ),
+            );
+        next();
+    } catch (err) {
+        next(err);
+    }
+};
+
+const canReadAgreementTemplate = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        if (req.serviceAuth) return next();
+
+        const agreementTemplate =
+            await agreementTemplateService.getCleanAgreementTemplateByIdAndOrganization(
+                new Types.ObjectId(req.params.orgId),
+                new Types.ObjectId(req.params.agreementTemplateId),
+            );
+        if (agreementTemplate!.isPublic) return next();
+
+        await scopeManagerIntegration.getOrganizationById(
+            req.params.orgId,
+            req.headers.authorization,
+        );
+        next();
+    } catch (err) {
+        next(err);
+    }
+};
+
 // ─── Middleware ────────────────────────────────────────────────────
+
+export const validateGetAgreementTemplate = [
+    param('orgId').isMongoId().withMessage('orgId must be a valid MongoDB ObjectId'),
+    param('agreementTemplateId')
+        .isMongoId()
+        .withMessage('agreementTemplateId must be a valid MongoDB ObjectId'),
+    query('expand').optional().isIn(['true', 'false']).withMessage('expand must be true or false'),
+    collectValidationErrors,
+    existingAgreementTemplateById,
+    canReadAgreementTemplate,
+];
+
+export const validateGetAgreementTemplates = [
+    query('includePublicFromOthers')
+        .optional()
+        .isIn(['true', 'false'])
+        .withMessage('includePublicFromOthers must be true or false'),
+    collectValidationErrors,
+];
 
 export const validateCreateAgreementTemplate = [
     // Field validation

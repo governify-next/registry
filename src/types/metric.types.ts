@@ -1,3 +1,5 @@
+import { IInfo } from './info.types.js';
+
 export interface IFetcherConfig {
     fetcherId: string;
     fetcherConfig: Record<string, unknown> | null;
@@ -22,6 +24,7 @@ export interface IMetricConfig {
 
 export interface IMetricDefinition {
     metricName: string;
+    info: IInfo;
     metricConfig: IMetricConfig;
 }
 
@@ -32,7 +35,7 @@ export enum MetricStatus {
     FAILED = 'FAILED',
 }
 
-export interface IMetric extends IMetricDefinition {
+export interface IMetric extends Omit<IMetricDefinition, 'info'> {
     status: MetricStatus;
     value: number | null;
     evidences: Record<string, unknown>[];

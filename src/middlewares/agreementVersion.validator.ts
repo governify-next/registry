@@ -1,5 +1,6 @@
 import { body, checkExact, validationResult } from 'express-validator';
 import { type Request, type Response, type NextFunction } from 'express';
+import { Types } from 'mongoose';
 import { ExternalServiceError, ValidationError, NotFoundError } from '../utils/customErrors.js';
 import * as agreementCollectionService from '../services/agreementCollection.service.js';
 import * as agreementVersionService from '../services/agreementVersion.service.js';
@@ -7,19 +8,15 @@ import { validateEventConfig } from '../integrations/computer.integration.js';
 import * as guaranteeTemplateService from '../services/guaranteeTemplate.service.js';
 import * as agreementTemplateService from '../services/agreementTemplate.service.js';
 import * as guaranteeService from '../services/guarantee.service.js';
-import { getOrganizationOrFail } from './organization.validator.js';
+import * as scopeManagerIntegration from '../integrations/scope-manager.integration.js';
 
 // ─── Field validations ────────────────────────────
 
-const agreementTemplateNameValidation = body('contract.agreementTemplateName')
+const agreementTemplateIdValidation = body('contract.agreementTemplateId')
     .exists({ checkNull: true })
-    .withMessage('contract.agreementTemplateName is required')
-    .isString()
-    .withMessage('contract.agreementTemplateName must be a string')
-    .notEmpty()
-    .withMessage('contract.agreementTemplateName must not be empty')
-    .isLength({ min: 3, max: 100 })
-    .withMessage('name must be between 3 and 100 characters');
+    .withMessage('contract.agreementTemplateId is required')
+    .isMongoId()
+    .withMessage('contract.agreementTemplateId must be a valid MongoDB ObjectId');
 
 const timezoneValidation = body('contract.validity.timezone')
     .exists({ checkNull: true })
@@ -59,8 +56,8 @@ const guaranteeNameValidation = body('signatures.*.guaranteeName')
     .withMessage('guaranteeName must be a string')
     .notEmpty()
     .withMessage('guaranteeName must not be empty')
-    .isLength({ min: 3, max: 100 })
-    .withMessage('name must be between 3 and 100 characters');
+    .isLength({ min: 3, max: 300 })
+    .withMessage('name must be between 3 and 300 characters');
 
 const signatureVisualizationConfigValidation = [
     body('signatures.*.visualizationConfig')
@@ -119,7 +116,7 @@ const signatureMetricsValidation = [
 ];
 
 const fieldValidations = [
-    agreementTemplateNameValidation,
+    agreementTemplateIdValidation,
     timezoneValidation,
     initialValidation,
     endValidation,
@@ -154,7 +151,7 @@ export const validateSignaturesAgainstAgreementTemplate = async (
     next: NextFunction,
 ) => {
     try {
-        const agreementTemplateName = req.body.contract.agreementTemplateName;
+        const agreementTemplateId = req.body.contract.agreementTemplateId;
         const requestedGuaranteeNames = [
             ...new Set<string>(
                 req.body.signatures.map(
@@ -162,18 +159,20 @@ export const validateSignaturesAgainstAgreementTemplate = async (
                 ),
             ),
         ];
-        const organization = await getOrganizationOrFail(req.params.orgName);
+        const organization = await scopeManagerIntegration.getOrganizationByName(
+            req.params.orgName,
+            req.headers.authorization,
+        );
         const agreementTemplate =
-            await agreementTemplateService.getCleanAgreementTemplateByOrganization(
+            await agreementTemplateService.resolveAgreementTemplateForOrganization(
                 organization._id,
-                agreementTemplateName,
+                new Types.ObjectId(agreementTemplateId),
             );
 
         if (!agreementTemplate) {
-            return next(
-                new NotFoundError(`AgreementTemplate '${agreementTemplateName}' not found`),
-            );
+            return next(new NotFoundError(`AgreementTemplate '${agreementTemplateId}' not found`));
         }
+        const agreementTemplateName = agreementTemplate.name;
 
         const guaranteeTemplates =
             await guaranteeTemplateService.findGuaranteeTemplatesByName(requestedGuaranteeNames);

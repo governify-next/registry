@@ -1,8 +1,9 @@
+import { randomBytes } from 'node:crypto';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
 import { afterAll, afterEach, beforeAll } from 'vitest';
 
-process.env.SERVICE_AUTHENTICATION_ENABLED = 'false';
+process.env.JWT_SECRET = randomBytes(32).toString('hex');
 
 let mongo: MongoMemoryServer;
 
@@ -10,6 +11,7 @@ beforeAll(async () => {
     mongo = await MongoMemoryServer.create();
     const uri = mongo.getUri();
     await mongoose.connect(uri);
+    await Promise.all(Object.values(mongoose.models).map((model) => model.init()));
 });
 
 afterAll(async () => {

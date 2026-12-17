@@ -9,6 +9,7 @@ import * as scope from '../src/integrations/scope-manager.integration.js';
 import * as computer from '../src/integrations/computer.integration.js';
 import * as director from '../src/integrations/director.integration.js';
 import { sendError } from '../src/utils/standardResponse.js';
+import { serviceRequest } from './serviceRequest.js';
 
 const base = '/organizations/org/scopes/scope/agreementCollections/collection/agreementVersions/1';
 const date = '2026-09-20T00:20:00.000Z';
@@ -26,15 +27,27 @@ beforeEach(() => {
     vi.spyOn(collections, 'getCleanAgreementCollectionByScope').mockResolvedValue({
         agreementVersions: [{ versionNumber: 1 }],
     } as never);
+    vi.spyOn(collections, 'isActionAllowedForUser').mockResolvedValue(true);
 });
 afterEach(() => vi.restoreAllMocks());
 
 describe('evolutive state endpoints', () => {
+    it('rejects generation requests without service authentication', async () => {
+        const generate = vi
+            .spyOn(states, 'generateEvolutiveStatesForAgreementVersion')
+            .mockResolvedValue([]);
+
+        const response = await request(app).post(`${base}/states/evolutive/generate`).send(body);
+
+        expect(response.status).toBe(401);
+        expect(generate).not.toHaveBeenCalled();
+    });
+
     it('accepts an exact date asynchronously and returns an empty successful result', async () => {
         const generate = vi
             .spyOn(states, 'generateEvolutiveStatesForAgreementVersion')
             .mockResolvedValue([]);
-        const response = await request(app)
+        const response = await serviceRequest(app)
             .post(`${base}/states/evolutive/generate?isAsync=true`)
             .send(body);
         expect(response.status).toBe(200);
@@ -58,7 +71,7 @@ describe('evolutive state endpoints', () => {
             .mockResolvedValue([{ complianceStatus: 'INDETERMINATE' }] as never);
         const signatureIds = [new Types.ObjectId().toString()];
         const endDate = '2026-09-20T00:40:00.000Z';
-        const response = await request(app).post(`${base}/states/evolutive/generate`).send({
+        const response = await serviceRequest(app).post(`${base}/states/evolutive/generate`).send({
             startDate: date,
             endDate,
             temporalMode: 'REPLAY',
@@ -95,7 +108,8 @@ describe('evolutive state endpoints', () => {
     ])('rejects invalid generation requests %# before generating states', async (invalid) => {
         const generate = vi.spyOn(states, 'generateEvolutiveStatesForAgreementVersion');
         expect(
-            (await request(app).post(`${base}/states/evolutive/generate`).send(invalid)).status,
+            (await serviceRequest(app).post(`${base}/states/evolutive/generate`).send(invalid))
+                .status,
         ).toBe(400);
         expect(generate).not.toHaveBeenCalled();
     });
@@ -110,12 +124,12 @@ describe('evolutive state endpoints', () => {
             .spyOn(states, 'deleteEvolutiveStateTasksForAgreementVersion')
             .mockResolvedValue({ deletedTasksCount: 0 });
         const path = `${base}/tasks/states/evolutive`;
-        expect((await request(app).post(path)).status).toBe(201);
+        expect((await serviceRequest(app).post(path)).status).toBe(201);
         expect(create).toHaveBeenCalledWith('org', 'scope', 'collection', '1', true, undefined);
         const signatureIds = [new Types.ObjectId().toString()];
         expect(
             (
-                await request(app)
+                await serviceRequest(app)
                     .post(path + '?enabled=false')
                     .send({ signatureIds })
             ).status,
@@ -128,12 +142,12 @@ describe('evolutive state endpoints', () => {
             false,
             signatureIds,
         );
-        expect((await request(app).get(path)).status).toBe(200);
-        expect((await request(app).delete(path)).status).toBe(200);
+        expect((await serviceRequest(app).get(path)).status).toBe(200);
+        expect((await serviceRequest(app).delete(path)).status).toBe(200);
         for (const mock of [get, remove])
             expect(mock).toHaveBeenCalledWith('org', 'scope', 'collection', '1');
-        expect((await request(app).post(path + '?enabled=wrong')).status).toBe(400);
-        expect((await request(app).post(path).send({ signatureIds: [] })).status).toBe(400);
+        expect((await serviceRequest(app).post(path + '?enabled=wrong')).status).toBe(400);
+        expect((await serviceRequest(app).post(path).send({ signatureIds: [] })).status).toBe(400);
         expect(create).toHaveBeenCalledTimes(2);
     });
 });

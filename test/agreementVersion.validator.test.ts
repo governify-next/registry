@@ -10,12 +10,13 @@ import * as scopeManagerIntegration from '../src/integrations/scope-manager.inte
 import * as computerIntegration from '../src/integrations/computer.integration.js';
 import { sendError } from '../src/utils/standardResponse.js';
 
-const guaranteeName = 'NUMBER_INPROGRESS_ISSUES_PER_MEMBER2';
-const metricName = 'COUNT_INPROGRESSISSUES_MEMBER';
+const guaranteeName =
+    'GT_NUMBER_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN_ASSIGNED_TO_MEMBER';
+const metricName = 'MT_COUNT_SNAP_GQL_ZENHUB_ISSUES_IN_PROGRESS_COLUMN_ASSIGNED_TO_MEMBER';
 
 const requestBody = {
     contract: {
-        agreementTemplateName: 'agreement-template',
+        agreementTemplateId: new Types.ObjectId().toString(),
         validity: {
             timezone: 'Europe/Madrid',
             initial: '2026-01-01T00:00:00.000Z',
@@ -60,8 +61,8 @@ const mockAgreementTemplate = () => {
     vi.spyOn(scopeManagerIntegration, 'getOrganizationByName').mockResolvedValue({
         _id: organizationId,
     } as never);
-    vi.spyOn(agreementTemplateService, 'getCleanAgreementTemplateByOrganization').mockResolvedValue(
-        { _id: agreementTemplateId } as never,
+    vi.spyOn(agreementTemplateService, 'resolveAgreementTemplateForOrganization').mockResolvedValue(
+        { _id: agreementTemplateId, name: 'agreement-template' } as never,
     );
     return agreementTemplateId;
 };

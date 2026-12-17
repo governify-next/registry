@@ -4,10 +4,10 @@ import {
     findGuaranteeTemplateById,
     getGuaranteeTemplateByName,
 } from './guaranteeTemplate.service.js';
-import { getGuaranteeByTemplateIds, resolveGuaranteeById } from './guarantee.service.js';
+import { getGuaranteeByTemplateIds, getGuaranteeById } from './guarantee.service.js';
 import * as signatureRepository from '../repositories/signature.repository.js';
 import { IAgreementVersion } from '../models/agreementCollection.model.js';
-import { resolveAgreementTemplateById } from './agreementTemplate.service.js';
+import { getCleanAgreementTemplateById } from './agreementTemplate.service.js';
 import { NotFoundError, ValidationError } from '../utils/customErrors.js';
 
 export const createSignaturesByVersion = async (
@@ -90,7 +90,7 @@ export const assembleBySignature = async (
 
     const assembledSignatures = await Promise.all(
         signatures.map(async (sig) => {
-            const guarantee = await resolveGuaranteeById(sig.guaranteeId);
+            const guarantee = await getGuaranteeById(sig.guaranteeId);
             const guaranteeTemplate = await findGuaranteeTemplateById(
                 guarantee!.guaranteeTemplateId,
             );
@@ -100,6 +100,7 @@ export const assembleBySignature = async (
                 );
                 return {
                     metricName: templateMetric.metricName,
+                    info: templateMetric.info,
                     metricConfig: {
                         event: {
                             eventId: templateMetric.metricConfig.event.eventId,
@@ -130,13 +131,14 @@ export const assembleBySignature = async (
         }),
     );
 
-    const agreementTemplate = await resolveAgreementTemplateById(
+    const agreementTemplate = await getCleanAgreementTemplateById(
         agreementVersion.contract.agreementTemplateId,
     );
 
     return {
         versionNumber: agreementVersion.versionNumber,
         contract: {
+            agreementTemplateId: agreementTemplate!._id,
             agreementTemplateName: agreementTemplate!.name,
             validity: agreementVersion.contract.validity,
             signatures: assembledSignatures,
