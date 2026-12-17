@@ -54,6 +54,7 @@ agreementVersionRoutes.post(
     anyOf(checkUserAuthentication, checkServiceAuthentication),
     existingScope,
     existingAgreementCollection,
+    hasCollectionPermission(CollectionPermission.CREATE_VERSION),
     validateComputerHealth,
     validateCreateAgreementVersion,
     agreementVersionController.createAgreementVersionByCollection,
