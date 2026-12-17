@@ -1,5 +1,34 @@
 # Changelog
 
+## [1.4.0](https://github.com/governify-next/registry/compare/v1.3.0...v1.4.0) (2026-12-17)
+
+
+### Features
+
+* add middleware integration to check if user is organization admin ([84edf46](https://github.com/governify-next/registry/commit/84edf461f75f783cd486afde322d70fa93d8580a))
+* add support for including public agreement templates in organization queries ([7483a56](https://github.com/governify-next/registry/commit/7483a561a0f439ed1237ebfd01c101eaef921776))
+* assemble agreement template with events and fetchers configs as a expand mode ([c1d6c67](https://github.com/governify-next/registry/commit/c1d6c678fde88e8ce997f8b9109e5af9c392bb15))
+* **collection:** add endpoint to count agreement collections by scope IDs ([e6ade80](https://github.com/governify-next/registry/commit/e6ade809fdc2c4b258b04a41fe2b0a430c534071))
+* **collection:** add typed permissions to collection schema ([a568317](https://github.com/governify-next/registry/commit/a568317a5a2ddc0adaa11989ead48112d736b7c3))
+* **collection:** autoTracking to check if each collection has active tasks in the auditable version ([b42952f](https://github.com/governify-next/registry/commit/b42952f6f981963b956d2ba91c40d6597aa98055))
+* get a template by id checking its public status ([1bc63ee](https://github.com/governify-next/registry/commit/1bc63ee11167c2386933d13c607fc366eb9feb78))
+* new release ([371ffb8](https://github.com/governify-next/registry/commit/371ffb8e1ed690a16518b3c3e6d0998804204c6f))
+* **permissions:** add endpoint for updating agreement collection permissions ([a4f6c45](https://github.com/governify-next/registry/commit/a4f6c45eb60a82956b694a432b5dcd45e77ecdfe))
+* **permissions:** add endpoint to remove role from agreement collection permissions ([fb9ac83](https://github.com/governify-next/registry/commit/fb9ac83d4fa77c2d27d2f94b9433946721212d74))
+* **permissions:** add endpoint to retrieve agreement collection permissions ([69bba83](https://github.com/governify-next/registry/commit/69bba8380c668f607fb3e4ccd0017de982c14864))
+* **permissions:** deactivate evolutive and consolidated tasks inside terminate version ([211a2b1](https://github.com/governify-next/registry/commit/211a2b12fc987d59d7f2d94e011856cc026ad063))
+* **permissions:** enhance agreement collection endpoints to include user-specific allowed actions ([9e9e392](https://github.com/governify-next/registry/commit/9e9e392aeabe1a14befe68f165a2f8036cfd146c))
+* **permissions:** implement collection access logic for agreement collections ([0387f7b](https://github.com/governify-next/registry/commit/0387f7b517a20b949391cb8a0be0460bd8a57264))
+* **permissions:** middleware for collection permission checks ([5ada1f8](https://github.com/governify-next/registry/commit/5ada1f8a50d82fe2feb1b3c83f390922e8e9016d))
+* publish finalized states to kafka ([d92380f](https://github.com/governify-next/registry/commit/d92380fd4da33a1e0e36a207cb6fa50fcca7ff41))
+
+
+### Bug Fixes
+
+* ensure fetchServiceToken is awaited before starting the server ([3d454ca](https://github.com/governify-next/registry/commit/3d454ca170c509e80a1d4c7d6e202954e27e8ea6))
+* unify authentication scheme to BearerAuth across API endpoints ([64f6468](https://github.com/governify-next/registry/commit/64f6468100b29ed467565eff9f1e8e7b948cacf6))
+* update state events topic to use the correct version ([59b1890](https://github.com/governify-next/registry/commit/59b18902b4a2b8910dd2bcd5f7be13a9ddf4bc75))
+
 ## [1.3.0](https://github.com/governify-next/registry/compare/v1.2.0...v1.3.0) (2026-10-05)
 
 
